@@ -1,0 +1,294 @@
+{
+  "format": "MBVSim project",
+  "version": 1,
+  "title": "Стенд Modbus TCP: сервер и опрос",
+  "links": [
+    {
+      "id": 1,
+      "name": "Слейв TCP (сервер)",
+      "kind": 1,
+      "mode": 2,
+      "role": 0,
+      "enabled": true,
+      "autoStart": true,
+      "serial": {
+        "port": "COM1",
+        "baud": 19200,
+        "dataBits": 8,
+        "parity": 2,
+        "stopBits": 0,
+        "flow": 0,
+        "rtsToggle": false,
+        "t35Us": 0
+      },
+      "net": {
+        "host": "0.0.0.0",
+        "port": 1502,
+        "maxClients": 32,
+        "noDelay": true,
+        "keepAlive": true
+      },
+      "responseTimeoutMs": 1000,
+      "interFrameDelayMs": 0,
+      "reconnectMs": 3000,
+      "retries": 1
+    },
+    {
+      "id": 2,
+      "name": "Мастер TCP (клиент)",
+      "kind": 2,
+      "mode": 2,
+      "role": 1,
+      "enabled": true,
+      "autoStart": true,
+      "serial": {
+        "port": "COM1",
+        "baud": 19200,
+        "dataBits": 8,
+        "parity": 2,
+        "stopBits": 0,
+        "flow": 0,
+        "rtsToggle": false,
+        "t35Us": 0
+      },
+      "net": {
+        "host": "127.0.0.1",
+        "port": 1502,
+        "maxClients": 32,
+        "noDelay": true,
+        "keepAlive": true
+      },
+      "responseTimeoutMs": 1000,
+      "interFrameDelayMs": 0,
+      "reconnectMs": 3000,
+      "retries": 1
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "name": "Насосная станция",
+      "unitId": 1,
+      "linkId": 1,
+      "enabled": true,
+      "strictAddress": false,
+      "allowBroadcast": true,
+      "exceptionStatus": 0,
+      "serverIdString": "Насосная станция",
+      "runIndicator": true,
+      "fifoPointer": 0,
+      "ident": {
+        "0": "MBVSim",
+        "1": "Насосная станция",
+        "2": "1.0"
+      },
+      "blocks": [
+        {
+          "table": 3,
+          "start": 0,
+          "count": 32,
+          "data": "0064006E00780082008C009600A000AA00B400BE00C800D200DC00E600F000FA0104010E01180122012C01360140014A0154015E01680172017C01860190019A"
+        },
+        {
+          "table": 2,
+          "start": 0,
+          "count": 16,
+          "data": "00000007000E0015001C0023002A00310038003F0046004D0054005B00620069"
+        },
+        {
+          "table": 0,
+          "start": 0,
+          "count": 16,
+          "data": "D4D4"
+        },
+        {
+          "table": 1,
+          "start": 0,
+          "count": 16,
+          "data": "6969"
+        }
+      ],
+      "sims": [
+        {
+          "enabled": true,
+          "table": 3,
+          "address": 100,
+          "count": 1,
+          "kind": 4,
+          "format": 6,
+          "order": 0,
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "periodMs": 100
+        },
+        {
+          "enabled": true,
+          "table": 3,
+          "address": 0,
+          "count": 8,
+          "kind": 1,
+          "format": 1,
+          "order": 0,
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "periodMs": 500
+        },
+        {
+          "enabled": true,
+          "table": 1,
+          "address": 0,
+          "count": 16,
+          "kind": 8,
+          "format": 1,
+          "order": 0,
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "periodMs": 1000
+        }
+      ],
+      "fault": {
+        "enabled": false,
+        "responseDelayMs": 0,
+        "jitterMs": 0,
+        "dropPercent": 0,
+        "corruptPercent": 0,
+        "forcedException": 0,
+        "forcedFcMask": 0,
+        "listenOnly": false
+      },
+      "fileRecords": []
+    },
+    {
+      "id": 2,
+      "name": "Расходомер",
+      "unitId": 2,
+      "linkId": 1,
+      "enabled": true,
+      "strictAddress": false,
+      "allowBroadcast": true,
+      "exceptionStatus": 0,
+      "serverIdString": "Расходомер",
+      "runIndicator": true,
+      "fifoPointer": 0,
+      "ident": {
+        "0": "MBVSim",
+        "1": "Расходомер",
+        "2": "1.0"
+      },
+      "blocks": [
+        {
+          "table": 3,
+          "start": 0,
+          "count": 8,
+          "data": "00000000000000000000000000000000"
+        }
+      ],
+      "sims": [
+        {
+          "enabled": true,
+          "table": 3,
+          "address": 0,
+          "count": 2,
+          "kind": 4,
+          "format": 6,
+          "order": 0,
+          "min": 0,
+          "max": 250,
+          "step": 1,
+          "periodMs": 200
+        }
+      ],
+      "fault": {
+        "enabled": false,
+        "responseDelayMs": 0,
+        "jitterMs": 0,
+        "dropPercent": 0,
+        "corruptPercent": 0,
+        "forcedException": 0,
+        "forcedFcMask": 0,
+        "listenOnly": false
+      },
+      "fileRecords": []
+    }
+  ],
+  "polls": [
+    {
+      "id": 1,
+      "name": "Аналоговые входы",
+      "linkId": 2,
+      "unitId": 1,
+      "fc": 3,
+      "address": 0,
+      "quantity": 32,
+      "periodMs": 500,
+      "enabled": true,
+      "sub1": 0,
+      "sub2": 0,
+      "format": 1,
+      "order": 0
+    },
+    {
+      "id": 2,
+      "name": "Синус (float)",
+      "linkId": 2,
+      "unitId": 1,
+      "fc": 3,
+      "address": 100,
+      "quantity": 2,
+      "periodMs": 200,
+      "enabled": true,
+      "sub1": 0,
+      "sub2": 0,
+      "format": 6,
+      "order": 0
+    },
+    {
+      "id": 3,
+      "name": "Состояние выходов",
+      "linkId": 2,
+      "unitId": 1,
+      "fc": 1,
+      "address": 0,
+      "quantity": 16,
+      "periodMs": 1000,
+      "enabled": true,
+      "sub1": 0,
+      "sub2": 0,
+      "format": 1,
+      "order": 0
+    },
+    {
+      "id": 4,
+      "name": "Дискретные входы",
+      "linkId": 2,
+      "unitId": 1,
+      "fc": 2,
+      "address": 0,
+      "quantity": 16,
+      "periodMs": 1000,
+      "enabled": true,
+      "sub1": 0,
+      "sub2": 0,
+      "format": 1,
+      "order": 0
+    },
+    {
+      "id": 5,
+      "name": "Расход (float)",
+      "linkId": 2,
+      "unitId": 2,
+      "fc": 3,
+      "address": 0,
+      "quantity": 2,
+      "periodMs": 500,
+      "enabled": true,
+      "sub1": 0,
+      "sub2": 0,
+      "format": 6,
+      "order": 0
+    }
+  ]
+}

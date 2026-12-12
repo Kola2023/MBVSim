@@ -1,0 +1,93 @@
+{
+  "channels": [
+    {
+      "autoStart": false,
+      "enabled": true,
+      "id": 1,
+      "interFrameDelayMs": 20,
+      "kind": 0,
+      "mode": 1,
+      "name": "К мосту MBX (COM3)",
+      "net": {
+        "host": "0.0.0.0",
+        "keepAlive": true,
+        "maxClients": 32,
+        "noDelay": true,
+        "port": 502
+      },
+      "protocol": "modbus",
+      "reconnectMs": 3000,
+      "responseTimeoutMs": 1500,
+      "retries": 0,
+      "role": 1,
+      "serial": {
+        "baud": 115200,
+        "dataBits": 8,
+        "flow": 0,
+        "parity": 0,
+        "port": "COM3",
+        "rtsToggle": false,
+        "stopBits": 0,
+        "t35Us": 0
+      }
+    }
+  ],
+  "devices": [],
+  "format": "MBVSim project",
+  "polls": [
+    {
+      "address": 0,
+      "enabled": true,
+      "fc": 3,
+      "format": 1,
+      "id": 1,
+      "linkId": 1,
+      "mode": 0,
+      "name": "Узел MB+ 1 — слово состояния",
+      "order": 0,
+      "periodMs": 1000,
+      "quantity": 8,
+      "sub1": 0,
+      "sub2": 0,
+      "traceChanges": false,
+      "unitId": 1
+    },
+    {
+      "address": 100,
+      "enabled": true,
+      "fc": 3,
+      "format": 1,
+      "id": 2,
+      "linkId": 1,
+      "mode": 2,
+      "name": "Узел MB+ 1 — паспорт",
+      "order": 0,
+      "periodMs": 1000,
+      "quantity": 4,
+      "sub1": 0,
+      "sub2": 0,
+      "traceChanges": false,
+      "unitId": 1
+    },
+    {
+      "address": 0,
+      "enabled": true,
+      "fc": 4,
+      "format": 1,
+      "id": 3,
+      "linkId": 1,
+      "mode": 0,
+      "name": "Узел MB+ 2 — входы",
+      "order": 0,
+      "periodMs": 1000,
+      "quantity": 16,
+      "sub1": 0,
+      "sub2": 0,
+      "traceChanges": false,
+      "unitId": 2
+    }
+  ],
+  "title": "Modbus Plus через мост MBX",
+  "version": 2,
+  "writes": []
+}

@@ -1,0 +1,247 @@
+{
+ "format": "MBVSim project",
+ "version": 4,
+ "title": "M-Bus стенд",
+ "links": [
+  {
+   "id": 1,
+   "name": "Счётчики M-Bus",
+   "kind": 1,
+   "mode": 0,
+   "role": 0,
+   "protocol": "mbus",
+   "enabled": true,
+   "autoStart": true,
+   "net": {
+    "host": "0.0.0.0",
+    "port": 12700,
+    "maxClients": 8,
+    "noDelay": true,
+    "keepAlive": true
+   },
+   "responseTimeoutMs": 1000,
+   "reconnectMs": 3000,
+   "retries": 0
+  },
+  {
+   "id": 2,
+   "name": "Опрос M-Bus",
+   "kind": 2,
+   "mode": 0,
+   "role": 1,
+   "protocol": "mbus",
+   "enabled": true,
+   "autoStart": true,
+   "net": {
+    "host": "127.0.0.1",
+    "port": 12700,
+    "maxClients": 8,
+    "noDelay": true,
+    "keepAlive": true
+   },
+   "responseTimeoutMs": 300,
+   "reconnectMs": 1000,
+   "retries": 0,
+   "mbus": {
+    "pollMs": 2000,
+    "initOnStart": true
+   }
+  }
+ ],
+ "devices": [
+  {
+   "id": 1,
+   "name": "Теплосчётчик",
+   "unitId": 5,
+   "linkId": 1,
+   "enabled": true,
+   "blocks": [
+    {
+     "table": 3,
+     "start": 0,
+     "count": 8,
+     "data": "0001E2400000000004D21B5800000000"
+    }
+   ],
+   "sims": [
+    {
+     "enabled": true,
+     "table": 3,
+     "address": 5,
+     "count": 1,
+     "kind": 4,
+     "format": 0,
+     "order": 0,
+     "min": 6500,
+     "max": 7500,
+     "step": 1,
+     "periodMs": 500,
+     "cycleMs": 20000
+    },
+    {
+     "enabled": true,
+     "table": 3,
+     "address": 0,
+     "count": 1,
+     "kind": 1,
+     "format": 5,
+     "order": 0,
+     "min": 123456000,
+     "max": 200000000,
+     "step": 37,
+     "periodMs": 500
+    }
+   ],
+   "mbus": {
+    "id": 11112222,
+    "man": "KAM",
+    "version": 2,
+    "medium": 4,
+    "status": 0,
+    "secondary": false
+   },
+   "mbusRecords": [
+    {
+     "name": "Энергия",
+     "dc": 4,
+     "vif": 3,
+     "acceptWrite": true,
+     "bind": {
+      "table": 3,
+      "address": 0,
+      "format": 5,
+      "order": 0,
+      "scale": 0.001,
+      "offset": 0
+     }
+    },
+    {
+     "name": "Объём",
+     "dc": 4,
+     "vif": 19,
+     "value": 543.21
+    },
+    {
+     "name": "Мощность",
+     "dc": 4,
+     "vif": 43,
+     "value": 12.345
+    },
+    {
+     "name": "Расход",
+     "dc": 4,
+     "vif": 59,
+     "bind": {
+      "table": 3,
+      "address": 4,
+      "format": 1,
+      "order": 0,
+      "scale": 0.001,
+      "offset": 0
+     }
+    },
+    {
+     "name": "Подача",
+     "dc": 2,
+     "vif": 89,
+     "bind": {
+      "table": 3,
+      "address": 5,
+      "format": 0,
+      "order": 0,
+      "scale": 0.01,
+      "offset": 0
+     }
+    },
+    {
+     "name": "Обратка",
+     "dc": 2,
+     "vif": 93,
+     "value": 45.2
+    },
+    {
+     "name": "Наработка",
+     "dc": 4,
+     "vif": 38,
+     "value": 12000
+    },
+    {
+     "name": "Часы прибора",
+     "dc": 4,
+     "vif": 109,
+     "value": 0
+    },
+    {
+     "name": "Энергия на отчётную дату",
+     "dc": 12,
+     "vif": 6,
+     "storage": 1,
+     "value": 12000
+    },
+    {
+     "name": "Отчётная дата",
+     "dc": 2,
+     "vif": 108,
+     "storage": 1,
+     "value": 1788220800
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Водосчётчик",
+   "unitId": 6,
+   "linkId": 1,
+   "enabled": true,
+   "blocks": [],
+   "mbus": {
+    "id": 11113333,
+    "man": "MBV",
+    "version": 1,
+    "medium": 7,
+    "status": 4,
+    "secondary": false
+   },
+   "mbusRecords": [
+    {
+     "name": "Объём",
+     "dc": 12,
+     "vif": 19,
+     "value": 123.456
+    },
+    {
+     "name": "Часы прибора",
+     "dc": 4,
+     "vif": 109,
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Теплосчётчик (опрос)",
+   "unitId": 5,
+   "linkId": 2,
+   "enabled": true,
+   "blocks": [
+    {
+     "table": 3,
+     "start": 0,
+     "count": 4,
+     "data": "0000000000000000"
+    }
+   ],
+   "mbus": {
+    "id": 0,
+    "man": "KAM",
+    "version": 255,
+    "medium": 255,
+    "status": 0,
+    "secondary": false
+   },
+   "mbusRecords": []
+  }
+ ],
+ "polls": [],
+ "writes": []
+}

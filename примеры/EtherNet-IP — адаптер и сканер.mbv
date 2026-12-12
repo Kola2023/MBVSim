@@ -1,0 +1,881 @@
+{
+  "channels": [
+    {
+      "autoStart": true,
+      "enabled": true,
+      "enip": {
+        "broadcast": "255.255.255.255",
+        "inactivityS": 0,
+        "maxPacked": 8,
+        "packRequests": true,
+        "pollMs": 1000,
+        "udpIdentity": true,
+        "useRoute": false
+      },
+      "id": 1,
+      "interFrameDelayMs": 0,
+      "kind": 1,
+      "mbplus": {
+        "adapter": 0,
+        "netHost": "127.0.0.1",
+        "netPort": 5010,
+        "programPath": false,
+        "route": "1.0.0.0.0",
+        "slavePath": 1,
+        "unitId": 1,
+        "virtualNode": 1
+      },
+      "mode": 2,
+      "name": "Адаптер EtherNet/IP",
+      "net": {
+        "host": "127.0.0.1",
+        "keepAlive": true,
+        "maxClients": 32,
+        "noDelay": true,
+        "port": 44818
+      },
+      "protocol": "enip",
+      "reconnectMs": 3000,
+      "responseTimeoutMs": 1000,
+      "retries": 0,
+      "role": 0,
+      "serial": {
+        "baud": 9600,
+        "dataBits": 8,
+        "flow": 0,
+        "parity": 2,
+        "port": "COM1",
+        "rtsToggle": false,
+        "stopBits": 0,
+        "t35Us": 0
+      }
+    },
+    {
+      "autoStart": true,
+      "enabled": true,
+      "enip": {
+        "broadcast": "127.0.0.1",
+        "inactivityS": 120,
+        "maxPacked": 8,
+        "packRequests": true,
+        "pollMs": 500,
+        "udpIdentity": true,
+        "useRoute": false
+      },
+      "id": 2,
+      "interFrameDelayMs": 0,
+      "kind": 2,
+      "mbplus": {
+        "adapter": 0,
+        "netHost": "127.0.0.1",
+        "netPort": 5010,
+        "programPath": false,
+        "route": "1.0.0.0.0",
+        "slavePath": 1,
+        "unitId": 1,
+        "virtualNode": 1
+      },
+      "mode": 2,
+      "name": "Сканер EtherNet/IP",
+      "net": {
+        "host": "127.0.0.1",
+        "keepAlive": true,
+        "maxClients": 32,
+        "noDelay": true,
+        "port": 44818
+      },
+      "protocol": "enip",
+      "reconnectMs": 3000,
+      "responseTimeoutMs": 1000,
+      "retries": 0,
+      "role": 1,
+      "serial": {
+        "baud": 9600,
+        "dataBits": 8,
+        "flow": 0,
+        "parity": 2,
+        "port": "COM1",
+        "rtsToggle": false,
+        "stopBits": 0,
+        "t35Us": 0
+      }
+    }
+  ],
+  "devices": [
+    {
+      "allowBroadcast": true,
+      "blocks": [
+        {
+          "count": 16,
+          "data": "5000",
+          "start": 0,
+          "table": 0
+        },
+        {
+          "count": 8,
+          "data": "04D20000000000000000000000000000",
+          "start": 0,
+          "table": 2
+        },
+        {
+          "count": 8,
+          "data": "01F40000000000000000000000000000",
+          "start": 0,
+          "table": 3
+        }
+      ],
+      "cells": [],
+      "enabled": true,
+      "enip": {
+        "deviceType": 12,
+        "major": 2,
+        "minor": 8,
+        "product": "MBVSim-привод",
+        "productCode": 1,
+        "serial": 11259375,
+        "slot": 0,
+        "state": 3,
+        "status": 48,
+        "vendor": 0
+      },
+      "enipAssemblies": [
+        {
+          "instance": 100,
+          "name": "Вход",
+          "size": 8
+        },
+        {
+          "instance": 150,
+          "name": "Выход",
+          "size": 8,
+          "writable": true
+        }
+      ],
+      "enipPoints": [
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 0,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 1
+          },
+          "bit": 0,
+          "kind": "assembly",
+          "name": "Вход 1",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 1,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 1
+          },
+          "bit": 1,
+          "kind": "assembly",
+          "name": "Вход 2",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 2,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 1
+          },
+          "bit": 2,
+          "kind": "assembly",
+          "name": "Вход 3",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 3,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 1
+          },
+          "bit": 3,
+          "kind": "assembly",
+          "name": "Вход 4",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 4,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 1
+          },
+          "bit": 4,
+          "kind": "assembly",
+          "name": "Вход 5",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 5,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 1
+          },
+          "bit": 5,
+          "kind": "assembly",
+          "name": "Вход 6",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 6,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 1
+          },
+          "bit": 6,
+          "kind": "assembly",
+          "name": "Вход 7",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 7,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 1
+          },
+          "bit": 7,
+          "kind": "assembly",
+          "name": "Вход 8",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 0,
+            "format": 0,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 2
+          },
+          "kind": "assembly",
+          "name": "Измерение",
+          "offset": 2,
+          "type": 195
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 0,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 0,
+          "kind": "assembly",
+          "name": "Выход 1",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 1,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 1,
+          "kind": "assembly",
+          "name": "Выход 2",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 2,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 2,
+          "kind": "assembly",
+          "name": "Выход 3",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 3,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 3,
+          "kind": "assembly",
+          "name": "Выход 4",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 4,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 4,
+          "kind": "assembly",
+          "name": "Выход 5",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 5,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 5,
+          "kind": "assembly",
+          "name": "Выход 6",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 6,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 6,
+          "kind": "assembly",
+          "name": "Выход 7",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 7,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 7,
+          "kind": "assembly",
+          "name": "Выход 8",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 0,
+            "format": 0,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 3
+          },
+          "kind": "assembly",
+          "name": "Задание",
+          "offset": 2,
+          "type": 195,
+          "writable": true
+        }
+      ],
+      "exceptionStatus": 0,
+      "fault": {
+        "corruptPercent": 0,
+        "dropPercent": 0,
+        "enabled": false,
+        "forcedException": 0,
+        "forcedFcMask": 0,
+        "jitterMs": 0,
+        "listenOnly": false,
+        "responseDelayMs": 0
+      },
+      "fifoPointer": 0,
+      "fileRecords": [],
+      "id": 1,
+      "ident": {
+        "0": "MBVSim",
+        "1": "MBVSim-Slave",
+        "2": "1.0"
+      },
+      "linkId": 1,
+      "name": "Привод (эмуляция)",
+      "protocol": "modbus",
+      "runIndicator": true,
+      "serverIdString": "MBVSim",
+      "sheets": [
+        0,
+        2,
+        3
+      ],
+      "sims": [
+        {
+          "address": 0,
+          "count": 1,
+          "cycleMs": 8000,
+          "enabled": true,
+          "format": 0,
+          "kind": 4,
+          "max": 2000,
+          "min": -2000,
+          "order": 0,
+          "periodMs": 200,
+          "srcAddress": 0,
+          "srcTable": 3,
+          "step": 1,
+          "table": 2
+        }
+      ],
+      "strictAddress": false,
+      "unitId": 1
+    },
+    {
+      "allowBroadcast": true,
+      "blocks": [
+        {
+          "count": 16,
+          "data": "0000",
+          "start": 0,
+          "table": 0
+        },
+        {
+          "count": 8,
+          "data": "00000000000000000000000000000000",
+          "start": 0,
+          "table": 3
+        }
+      ],
+      "cells": [],
+      "enabled": true,
+      "enip": {
+        "deviceType": 12,
+        "host": "127.0.0.1",
+        "major": 1,
+        "minor": 0,
+        "port": 44818,
+        "product": "MBVSim",
+        "productCode": 1,
+        "serial": 0,
+        "slot": 0,
+        "state": 3,
+        "status": 48,
+        "vendor": 0
+      },
+      "enipAssemblies": [
+        {
+          "instance": 100,
+          "name": "Вход",
+          "size": 8
+        },
+        {
+          "instance": 150,
+          "name": "Выход",
+          "size": 8,
+          "writable": true
+        }
+      ],
+      "enipPoints": [
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 0,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 0,
+          "kind": "assembly",
+          "name": "Вход 1",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 1,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 1,
+          "kind": "assembly",
+          "name": "Вход 2",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 2,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 2,
+          "kind": "assembly",
+          "name": "Вход 3",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 3,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 3,
+          "kind": "assembly",
+          "name": "Вход 4",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 4,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 4,
+          "kind": "assembly",
+          "name": "Вход 5",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 5,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 5,
+          "kind": "assembly",
+          "name": "Вход 6",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 6,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 6,
+          "kind": "assembly",
+          "name": "Вход 7",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 7,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 7,
+          "kind": "assembly",
+          "name": "Вход 8",
+          "offset": 0,
+          "type": 209
+        },
+        {
+          "asmInstance": 100,
+          "bind": {
+            "address": 4,
+            "format": 0,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 3
+          },
+          "kind": "assembly",
+          "name": "Измерение",
+          "offset": 2,
+          "type": 195
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 8,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 0,
+          "kind": "assembly",
+          "name": "Выход 1",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 9,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 1,
+          "kind": "assembly",
+          "name": "Выход 2",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 10,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 2,
+          "kind": "assembly",
+          "name": "Выход 3",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 11,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 3,
+          "kind": "assembly",
+          "name": "Выход 4",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 12,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 4,
+          "kind": "assembly",
+          "name": "Выход 5",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 13,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 5,
+          "kind": "assembly",
+          "name": "Выход 6",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 14,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 6,
+          "kind": "assembly",
+          "name": "Выход 7",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 15,
+            "format": 1,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 0
+          },
+          "bit": 7,
+          "kind": "assembly",
+          "name": "Выход 8",
+          "offset": 0,
+          "type": 209,
+          "writable": true
+        },
+        {
+          "asmInstance": 150,
+          "bind": {
+            "address": 0,
+            "format": 0,
+            "offset": 0,
+            "order": 0,
+            "scale": 1,
+            "table": 3
+          },
+          "kind": "assembly",
+          "name": "Задание",
+          "offset": 2,
+          "type": 195,
+          "writable": true
+        }
+      ],
+      "exceptionStatus": 0,
+      "fault": {
+        "corruptPercent": 0,
+        "dropPercent": 0,
+        "enabled": false,
+        "forcedException": 0,
+        "forcedFcMask": 0,
+        "jitterMs": 0,
+        "listenOnly": false,
+        "responseDelayMs": 0
+      },
+      "fifoPointer": 0,
+      "fileRecords": [],
+      "id": 2,
+      "ident": {
+        "0": "MBVSim",
+        "1": "MBVSim-Slave",
+        "2": "1.0"
+      },
+      "linkId": 2,
+      "name": "Привод (опрос)",
+      "protocol": "modbus",
+      "runIndicator": true,
+      "serverIdString": "MBVSim",
+      "sheets": [
+        0,
+        3
+      ],
+      "sims": [],
+      "strictAddress": false,
+      "unitId": 1
+    }
+  ],
+  "format": "MBVSim project",
+  "polls": [],
+  "title": "EtherNet/IP — адаптер и сканер",
+  "version": 7,
+  "writes": []
+}

@@ -1,0 +1,197 @@
+{
+ "format": "MBVSim project",
+ "version": 6,
+ "title": "BACnet/IP — прибор и опрос",
+ "channels": [
+  {
+   "id": 1,
+   "name": "Прибор BACnet",
+   "kind": 3,
+   "mode": 2,
+   "role": 0,
+   "enabled": true,
+   "autoStart": false,
+   "protocol": "bacnet",
+   "bacnet": {
+    "broadcast": "127.0.0.1",
+    "broadcastPort": 47809,
+    "pollMs": 5000,
+    "useCov": false,
+    "covLifetimeS": 120,
+    "covProcessId": 1
+   },
+   "net": {
+    "host": "127.0.0.1",
+    "port": 47808,
+    "maxClients": 32,
+    "noDelay": true,
+    "keepAlive": true
+   },
+   "responseTimeoutMs": 500,
+   "retries": 0,
+   "reconnectMs": 1000
+  },
+  {
+   "id": 2,
+   "name": "Опрос BACnet",
+   "kind": 3,
+   "mode": 2,
+   "role": 1,
+   "enabled": true,
+   "autoStart": false,
+   "protocol": "bacnet",
+   "bacnet": {
+    "broadcast": "127.0.0.1",
+    "broadcastPort": 47808,
+    "pollMs": 2000,
+    "useCov": true,
+    "covLifetimeS": 120,
+    "covProcessId": 1
+   },
+   "net": {
+    "host": "127.0.0.1",
+    "port": 47809,
+    "maxClients": 32,
+    "noDelay": true,
+    "keepAlive": true
+   },
+   "responseTimeoutMs": 500,
+   "retries": 0,
+   "reconnectMs": 1000
+  }
+ ],
+ "devices": [
+  {
+   "id": 1,
+   "name": "Вентустановка",
+   "unitId": 1,
+   "linkId": 1,
+   "enabled": true,
+   "sheets": [
+    3
+   ],
+   "blocks": [
+    {
+     "table": 3,
+     "start": 0,
+     "count": 4,
+     "data": "00D7000000000000"
+    }
+   ],
+   "cells": [
+    {
+     "table": 3,
+     "addr": 0,
+     "comment": "T притока ×0.1"
+    }
+   ],
+   "bacnet": {
+    "instance": 4321,
+    "vendorName": "SubUwU",
+    "vendorId": 0,
+    "modelName": "MBVSim",
+    "description": "Приточная установка"
+   },
+   "bacObjects": [
+    {
+     "type": 0,
+     "instance": 1,
+     "name": "T приточного воздуха",
+     "relinquishDefault": 18.5,
+     "description": "Датчик в канале притока",
+     "units": 62,
+     "covIncrement": 0.5,
+     "bind": {
+      "table": 3,
+      "address": 0,
+      "format": 1,
+      "order": 0,
+      "scale": 0.1,
+      "offset": 0.0
+     }
+    },
+    {
+     "type": 0,
+     "instance": 2,
+     "name": "T наружного воздуха",
+     "relinquishDefault": -4.0,
+     "description": "Уличный датчик",
+     "units": 62,
+     "covIncrement": 0.5,
+     "value": -4.0
+    },
+    {
+     "type": 2,
+     "instance": 1,
+     "name": "Уставка притока",
+     "relinquishDefault": 20.0,
+     "description": "Задание температуры",
+     "units": 62,
+     "covIncrement": 0.0,
+     "commandable": true,
+     "value": 20.0
+    },
+    {
+     "type": 1,
+     "instance": 1,
+     "name": "Клапан нагрева",
+     "relinquishDefault": 35.0,
+     "description": "Положение клапана, %",
+     "units": 98,
+     "covIncrement": 0.0,
+     "value": 35.0
+    },
+    {
+     "type": 4,
+     "instance": 1,
+     "name": "Пуск вентилятора",
+     "relinquishDefault": 0.0,
+     "description": "Команда на пускатель",
+     "activeText": "Пуск",
+     "inactiveText": "Стоп",
+     "value": 0.0
+    },
+    {
+     "type": 3,
+     "instance": 1,
+     "name": "Вентилятор работает",
+     "relinquishDefault": 0.0,
+     "activeText": "Работа",
+     "inactiveText": "Стоп",
+     "value": 0.0
+    },
+    {
+     "type": 19,
+     "instance": 1,
+     "name": "Режим",
+     "relinquishDefault": 1.0,
+     "commandable": true,
+     "states": 3,
+     "stateText": [
+      "Авто",
+      "Ручной",
+      "Стоп"
+     ],
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Вентустановка (опрос)",
+   "unitId": 1,
+   "linkId": 2,
+   "enabled": true,
+   "bacnet": {
+    "instance": 4321,
+    "vendorName": "",
+    "vendorId": 0,
+    "modelName": "",
+    "readObjects": true
+   },
+   "bacObjects": []
+  }
+ ],
+ "polls": [],
+ "writes": []
+}

@@ -1,0 +1,164 @@
+{
+  "channels": [
+    {
+      "autoStart": true,
+      "enabled": true,
+      "id": 1,
+      "interFrameDelayMs": 0,
+      "kind": 4,
+      "mbplus": {
+        "adapter": -1,
+        "programPath": false,
+        "route": "1.0.0.0.0",
+        "slavePath": 1,
+        "unitId": 1,
+        "virtualNode": 5
+      },
+      "mode": 0,
+      "name": "MB+ слейв — узел 5, путь 1",
+      "net": {
+        "host": "0.0.0.0",
+        "keepAlive": true,
+        "maxClients": 32,
+        "noDelay": true,
+        "port": 502
+      },
+      "protocol": "modbus",
+      "reconnectMs": 3000,
+      "responseTimeoutMs": 1000,
+      "retries": 0,
+      "role": 0,
+      "serial": {
+        "baud": 9600,
+        "dataBits": 8,
+        "flow": 0,
+        "parity": 2,
+        "port": "COM1",
+        "rtsToggle": false,
+        "stopBits": 0,
+        "t35Us": 0
+      }
+    },
+    {
+      "autoStart": true,
+      "enabled": true,
+      "id": 2,
+      "interFrameDelayMs": 0,
+      "kind": 4,
+      "mbplus": {
+        "adapter": -1,
+        "programPath": false,
+        "route": "5.0.0.0.0",
+        "slavePath": 1,
+        "unitId": 1,
+        "virtualNode": 1
+      },
+      "mode": 0,
+      "name": "MB+ мастер — опрос узла 5",
+      "net": {
+        "host": "0.0.0.0",
+        "keepAlive": true,
+        "maxClients": 32,
+        "noDelay": true,
+        "port": 502
+      },
+      "protocol": "modbus",
+      "reconnectMs": 3000,
+      "responseTimeoutMs": 2000,
+      "retries": 1,
+      "role": 1,
+      "serial": {
+        "baud": 9600,
+        "dataBits": 8,
+        "flow": 0,
+        "parity": 2,
+        "port": "COM1",
+        "rtsToggle": false,
+        "stopBits": 0,
+        "t35Us": 0
+      }
+    }
+  ],
+  "devices": [
+    {
+      "allowBroadcast": true,
+      "blocks": [
+        {
+          "count": 16,
+          "data": "0000",
+          "start": 0,
+          "table": 0
+        },
+        {
+          "count": 16,
+          "data": "0000",
+          "start": 0,
+          "table": 1
+        },
+        {
+          "count": 16,
+          "data": "0000000000000000000000000000000000000000000000000000000000000000",
+          "start": 0,
+          "table": 2
+        },
+        {
+          "count": 32,
+          "data": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "start": 0,
+          "table": 3
+        }
+      ],
+      "enabled": true,
+      "exceptionStatus": 0,
+      "fault": {
+        "corruptPercent": 0,
+        "dropPercent": 0,
+        "enabled": false,
+        "forcedException": 0,
+        "forcedFcMask": 0,
+        "jitterMs": 0,
+        "listenOnly": false,
+        "responseDelayMs": 0
+      },
+      "fifoPointer": 0,
+      "fileRecords": [],
+      "id": 1,
+      "ident": {
+        "0": "MBVSim",
+        "1": "MBVSim-Slave",
+        "2": "1.0"
+      },
+      "linkId": 1,
+      "name": "Эмулируемый прибор",
+      "protocol": "modbus",
+      "runIndicator": true,
+      "serverIdString": "MBVSim",
+      "sims": [],
+      "strictAddress": false,
+      "unitId": 1
+    }
+  ],
+  "format": "MBVSim project",
+  "polls": [
+    {
+      "address": 0,
+      "enabled": true,
+      "fc": 3,
+      "format": 1,
+      "id": 1,
+      "linkId": 2,
+      "mode": 0,
+      "name": "Чтение 4x у узла 5",
+      "order": 0,
+      "periodMs": 1000,
+      "quantity": 16,
+      "sub1": 0,
+      "sub2": 0,
+      "traceChanges": false,
+      "unitId": 1
+    }
+  ],
+  "title": "Modbus Plus — виртуальная сеть: эмуляция узла и опрос его же",
+  "version": 2,
+  "writes": []
+}

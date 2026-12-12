@@ -1,0 +1,131 @@
+{
+  "format": "MBVSim project",
+  "version": 1,
+  "title": "Пример: запись и онлайн-таблица",
+  "links": [
+    {
+      "id": 1,
+      "name": "Прибор на линии",
+      "kind": 1,
+      "mode": 2,
+      "role": 0,
+      "enabled": true,
+      "autoStart": true,
+      "net": {
+        "host": "0.0.0.0",
+        "port": 5502,
+        "maxClients": 4,
+        "noDelay": true
+      },
+      "responseTimeoutMs": 1000,
+      "interFrameDelayMs": 0,
+      "reconnectMs": 3000,
+      "retries": 0,
+      "retainTid": true
+    },
+    {
+      "id": 2,
+      "name": "Опрос со стороны АСУ",
+      "kind": 2,
+      "mode": 2,
+      "role": 1,
+      "enabled": true,
+      "autoStart": true,
+      "net": {
+        "host": "127.0.0.1",
+        "port": 5502,
+        "maxClients": 4,
+        "noDelay": true
+      },
+      "responseTimeoutMs": 1000,
+      "interFrameDelayMs": 120,
+      "reconnectMs": 1000,
+      "retries": 0,
+      "retainTid": true
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "name": "Насос №1",
+      "unitId": 1,
+      "linkId": 1,
+      "enabled": true,
+      "strictAddress": false,
+      "allowBroadcast": true,
+      "exceptionStatus": 0,
+      "serverIdString": "MBVSim",
+      "runIndicator": true,
+      "fifoPointer": 0,
+      "ident": {},
+      "blocks": [
+        {
+          "table": 3,
+          "start": 0,
+          "count": 16,
+          "data": "0000006400C8012C019000F40000000001F4025801F402580320038400000000"
+        },
+        {
+          "table": 2,
+          "start": 0,
+          "count": 8,
+          "data": "01F40230038403200000000000000000"
+        },
+        {
+          "table": 0,
+          "start": 0,
+          "count": 8,
+          "data": "10100000"
+        },
+        {
+          "table": 1,
+          "start": 0,
+          "count": 8,
+          "data": "11000100"
+        }
+      ],
+      "sims": [],
+      "fault": {
+        "enabled": false
+      }
+    }
+  ],
+  "polls": [
+    {
+      "id": 1,
+      "name": "Технологические параметры",
+      "linkId": 2,
+      "unitId": 1,
+      "fc": 3,
+      "address": 0,
+      "quantity": 8,
+      "periodMs": 500,
+      "enabled": true,
+      "sub1": 0,
+      "sub2": 0,
+      "format": 0,
+      "order": 0
+    }
+  ],
+  "writes": [
+    {
+      "id": 1,
+      "name": "Уставка давления",
+      "linkId": 2,
+      "unitId": 1,
+      "fc": 16,
+      "address": 10,
+      "quantity": 4,
+      "enabled": true,
+      "periodic": true,
+      "periodMs": 1000,
+      "andMask": 65535,
+      "orMask": 0,
+      "readAddress": 0,
+      "readQuantity": 0,
+      "format": 0,
+      "order": 0,
+      "values": "01F4025803200384"
+    }
+  ]
+}

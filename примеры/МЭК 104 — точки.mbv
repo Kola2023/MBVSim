@@ -1,0 +1,73 @@
+{
+  "format": "MBVSim project",
+  "version": 3,
+  "title": "Точки МЭК 60870-5",
+  "links": [
+    {
+      "id": 1,
+      "name": "МЭК 104 (станция)",
+      "kind": 1,
+      "mode": 2,
+      "role": 0,
+      "protocol": "iec104",
+      "enabled": true,
+      "autoStart": false,
+      "net": { "host": "0.0.0.0", "port": 2404, "maxClients": 8, "noDelay": true, "keepAlive": true },
+      "iec": { "commonAddress": 1, "originator": 0, "interrogationMs": 0, "timeSync": false },
+      "responseTimeoutMs": 1000,
+      "interFrameDelayMs": 0,
+      "reconnectMs": 3000,
+      "retries": 1
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "name": "Насосная станция",
+      "unitId": 1,
+      "linkId": 1,
+      "enabled": true,
+      "strictAddress": false,
+      "allowBroadcast": true,
+      "exceptionStatus": 0,
+      "serverIdString": "Насосная станция",
+      "runIndicator": true,
+      "fifoPointer": 0,
+      "blocks": [
+        { "table": 3, "start": 0, "count": 32,
+          "data": "0064006E00780082008C009600A000AA00B400BE00C800D200DC00E600F000FA0104010E01180122012C01360140014A0154015E01680172017C01860190019A" },
+        { "table": 0, "start": 0, "count": 16, "data": "D4D4" }
+      ],
+      "sims": [
+        { "enabled": true, "table": 3, "address": 0, "count": 4, "kind": 4, "format": 1,
+          "order": 0, "min": 0, "max": 1000, "step": 1, "periodMs": 200, "cycleMs": 8000 },
+        { "enabled": true, "table": 3, "address": 20, "count": 1, "kind": 4, "format": 6,
+          "order": 0, "min": -50, "max": 50, "step": 1, "periodMs": 200, "cycleMs": 6000 }
+      ],
+      "iecCommonAddress": 1,
+      "iecPoints": [
+        { "ioa": 101, "type": 11, "name": "Давление на входе", "group": 1, "spontaneous": true, "acceptCommands": false,
+          "bind": { "table": 3, "address": 0, "format": 1, "order": 0, "scale": 0.1, "offset": 0.0 } },
+        { "ioa": 102, "type": 11, "name": "Давление на выходе", "group": 1, "spontaneous": true, "acceptCommands": false,
+          "bind": { "table": 3, "address": 1, "format": 1, "order": 0, "scale": 0.1, "offset": 0.0 } },
+        { "ioa": 103, "type": 11, "name": "Расход", "group": 1, "spontaneous": true, "acceptCommands": false,
+          "bind": { "table": 3, "address": 2, "format": 1, "order": 0, "scale": 1.0, "offset": 0.0 } },
+        { "ioa": 104, "type": 36, "name": "Температура", "group": 1, "spontaneous": true, "acceptCommands": false,
+          "bind": { "table": 3, "address": 20, "format": 6, "order": 0, "scale": 1.0, "offset": 0.0 } },
+        { "ioa": 201, "type": 1, "name": "Насос 1 включён", "group": 2, "spontaneous": true, "acceptCommands": true,
+          "bind": { "table": 0, "address": 0, "format": 1, "order": 0, "scale": 1.0, "offset": 0.0 } },
+        { "ioa": 202, "type": 1, "name": "Насос 2 включён", "group": 2, "spontaneous": true, "acceptCommands": true,
+          "bind": { "table": 0, "address": 1, "format": 1, "order": 0, "scale": 1.0, "offset": 0.0 } },
+        { "ioa": 301, "type": 13, "name": "Уставка (своя)", "group": 0, "spontaneous": true, "acceptCommands": true,
+          "kind": 6, "i": 0, "f": 7.5, "quality": 0 },
+        { "ioa": 302, "type": 1, "name": "Датчик отказал", "group": 2, "spontaneous": true, "acceptCommands": false,
+          "kind": 1, "i": 1, "f": 0.0, "quality": 128 }
+      ],
+      "fault": { "enabled": false, "responseDelayMs": 0, "jitterMs": 0, "dropPercent": 0,
+                 "corruptPercent": 0, "forcedException": 0, "forcedFcMask": 0, "listenOnly": false },
+      "fileRecords": []
+    }
+  ],
+  "polls": [],
+  "writes": []
+}

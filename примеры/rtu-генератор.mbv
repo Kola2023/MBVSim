@@ -1,0 +1,130 @@
+{
+  "format": "MBVSim project",
+  "version": 1,
+  "title": "Эмуляция генераторной установки по Modbus RTU",
+  "links": [
+    {
+      "id": 1,
+      "name": "COM3 — слейв RTU",
+      "kind": 0,
+      "mode": 0,
+      "role": 0,
+      "enabled": true,
+      "autoStart": false,
+      "serial": {
+        "port": "COM3",
+        "baud": 19200,
+        "dataBits": 8,
+        "parity": 2,
+        "stopBits": 0,
+        "flow": 0,
+        "rtsToggle": false,
+        "t35Us": 0
+      },
+      "net": {
+        "host": "0.0.0.0",
+        "port": 502,
+        "maxClients": 32,
+        "noDelay": true,
+        "keepAlive": true
+      },
+      "responseTimeoutMs": 1000,
+      "interFrameDelayMs": 0,
+      "reconnectMs": 3000,
+      "retries": 1
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "name": "DSE8610 MK2",
+      "unitId": 17,
+      "linkId": 1,
+      "enabled": true,
+      "strictAddress": false,
+      "allowBroadcast": true,
+      "exceptionStatus": 0,
+      "serverIdString": "DSE8610 MK2",
+      "runIndicator": true,
+      "fifoPointer": 0,
+      "ident": {
+        "0": "Deep Sea Electronics",
+        "1": "DSE8610 MK2",
+        "2": "2.14"
+      },
+      "blocks": [
+        {
+          "table": 3,
+          "start": 42496,
+          "count": 40,
+          "data": "0000000100020003000400050006000700080009000A000B000C000D000E000F0010001100120013001400150016001700180019001A001B001C001D001E001F00200021002200230024002500260027"
+        },
+        {
+          "table": 3,
+          "start": 0,
+          "count": 16,
+          "data": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "table": 0,
+          "start": 0,
+          "count": 32,
+          "data": "00000000"
+        }
+      ],
+      "sims": [
+        {
+          "enabled": true,
+          "table": 3,
+          "address": 42500,
+          "count": 1,
+          "kind": 4,
+          "format": 1,
+          "order": 0,
+          "min": 0,
+          "max": 1500,
+          "step": 1,
+          "periodMs": 200
+        },
+        {
+          "enabled": true,
+          "table": 3,
+          "address": 42502,
+          "count": 1,
+          "kind": 4,
+          "format": 1,
+          "order": 0,
+          "min": 200,
+          "max": 250,
+          "step": 1,
+          "periodMs": 500
+        },
+        {
+          "enabled": true,
+          "table": 3,
+          "address": 42504,
+          "count": 1,
+          "kind": 4,
+          "format": 1,
+          "order": 0,
+          "min": 0,
+          "max": 400,
+          "step": 1,
+          "periodMs": 300
+        }
+      ],
+      "fault": {
+        "enabled": false,
+        "responseDelayMs": 0,
+        "jitterMs": 0,
+        "dropPercent": 0,
+        "corruptPercent": 0,
+        "forcedException": 0,
+        "forcedFcMask": 0,
+        "listenOnly": false
+      },
+      "fileRecords": []
+    }
+  ],
+  "polls": []
+}

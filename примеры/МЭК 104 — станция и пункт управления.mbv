@@ -1,0 +1,127 @@
+{
+ "format": "MBVSim project",
+ "version": 4,
+ "title": "МЭК 104 стенд",
+ "links": [
+  {
+   "id": 1,
+   "name": "Станция 104",
+   "kind": 1,
+   "mode": 2,
+   "role": 0,
+   "protocol": "iec104",
+   "enabled": true,
+   "autoStart": true,
+   "net": {
+    "host": "0.0.0.0",
+    "port": 12710,
+    "maxClients": 8,
+    "noDelay": true,
+    "keepAlive": true
+   },
+   "iec": {
+    "commonAddress": 1
+   }
+  },
+  {
+   "id": 2,
+   "name": "Пункт управления",
+   "kind": 2,
+   "mode": 2,
+   "role": 1,
+   "protocol": "iec104",
+   "enabled": true,
+   "autoStart": true,
+   "net": {
+    "host": "127.0.0.1",
+    "port": 12710,
+    "maxClients": 8,
+    "noDelay": true,
+    "keepAlive": true
+   },
+   "reconnectMs": 1000,
+   "iec": {
+    "commonAddress": 1,
+    "interrogationMs": 60000
+   }
+  }
+ ],
+ "devices": [
+  {
+   "id": 1,
+   "name": "Подстанция",
+   "unitId": 1,
+   "linkId": 1,
+   "enabled": true,
+   "blocks": [
+    {
+     "table": 0,
+     "start": 0,
+     "count": 8,
+     "data": "00"
+    },
+    {
+     "table": 3,
+     "start": 0,
+     "count": 4,
+     "data": "0000000000000000"
+    }
+   ],
+   "iecCommonAddress": 1,
+   "iecPoints": [
+    {
+     "ioa": 2000,
+     "type": 1,
+     "name": "Выключатель Q1",
+     "spontaneous": true,
+     "acceptCommands": true,
+     "bind": {
+      "table": 0,
+      "address": 4,
+      "format": 1,
+      "order": 0,
+      "scale": 1,
+      "offset": 0
+     }
+    },
+    {
+     "ioa": 3000,
+     "type": 11,
+     "name": "Уставка тока",
+     "spontaneous": true,
+     "acceptCommands": true,
+     "bind": {
+      "table": 3,
+      "address": 0,
+      "format": 0,
+      "order": 0,
+      "scale": 1,
+      "offset": 0
+     }
+    },
+    {
+     "ioa": 100,
+     "type": 13,
+     "name": "Ток фазы A",
+     "spontaneous": true,
+     "acceptCommands": false,
+     "kind": 6,
+     "i": 0,
+     "f": 123.4,
+     "quality": 0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Картина подстанции",
+   "unitId": 1,
+   "linkId": 2,
+   "enabled": true,
+   "blocks": [],
+   "iecCommonAddress": 1
+  }
+ ],
+ "polls": [],
+ "writes": []
+}

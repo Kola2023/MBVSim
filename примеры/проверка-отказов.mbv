@@ -1,0 +1,78 @@
+{
+  "format": "MBVSim project",
+  "version": 1,
+  "title": "Проверка устойчивости мастера к сбоям линии",
+  "links": [
+    {
+      "id": 1,
+      "name": "Слейв TCP с отказами",
+      "kind": 1,
+      "mode": 2,
+      "role": 0,
+      "enabled": true,
+      "autoStart": true,
+      "serial": {
+        "port": "COM1",
+        "baud": 19200,
+        "dataBits": 8,
+        "parity": 2,
+        "stopBits": 0,
+        "flow": 0,
+        "rtsToggle": false,
+        "t35Us": 0
+      },
+      "net": {
+        "host": "0.0.0.0",
+        "port": 1503,
+        "maxClients": 32,
+        "noDelay": true,
+        "keepAlive": true
+      },
+      "responseTimeoutMs": 1000,
+      "interFrameDelayMs": 0,
+      "reconnectMs": 3000,
+      "retries": 1
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "name": "Проблемное устройство",
+      "unitId": 10,
+      "linkId": 1,
+      "enabled": true,
+      "strictAddress": false,
+      "allowBroadcast": true,
+      "exceptionStatus": 0,
+      "serverIdString": "Проблемное устройство",
+      "runIndicator": true,
+      "fifoPointer": 0,
+      "ident": {
+        "0": "MBVSim",
+        "1": "Проблемное устройство",
+        "2": "1.0"
+      },
+      "blocks": [
+        {
+          "table": 3,
+          "start": 0,
+          "count": 20,
+          "data": "03E803E903EA03EB03EC03ED03EE03EF03F003F103F203F303F403F503F603F703F803F903FA03FB"
+        }
+      ],
+      "sims": [],
+      "fault": {
+        "enabled": true,
+        "responseDelayMs": 300,
+        "jitterMs": 200,
+        "dropPercent": 20,
+        "corruptPercent": 10,
+        "forcedException": 0,
+        "forcedFcMask": 0,
+        "listenOnly": false
+      },
+      "fileRecords": []
+    }
+  ],
+  "polls": []
+}
