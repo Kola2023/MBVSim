@@ -1,0 +1,1235 @@
+#include <windows.h>
+#include "resource.h"
+
+#pragma code_page(65001)
+
+LANGUAGE LANG_RUSSIAN, SUBLANG_DEFAULT
+
+/////////////////////////////////////////////////////////////////////////////
+// Манифест: общие элементы управления версии 6 и поддержка DPI.
+1 RT_MANIFEST "app.manifest"
+
+/////////////////////////////////////////////////////////////////////////////
+// Иконка программы: 16…256 пикселей, 32 бита с прозрачностью.
+IDI_APP ICON "app.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+// Полосы значков: сырые BGRA с домноженной альфой, ширина = N * высота.
+// Декодер не нужен — ImageList получает пиксели напрямую.
+IDR_TB20   RCDATA "tb20.bgra"
+IDR_TB40   RCDATA "tb40.bgra"
+IDR_TREE16 RCDATA "tree16.bgra"
+IDR_TREE32 RCDATA "tree32.bgra"
+
+/////////////////////////////////////////////////////////////////////////////
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "&Файл"
+    BEGIN
+        MENUITEM "&Создать проект\tCtrl+N",         IDM_FILE_NEW
+        MENUITEM "&Открыть…\tCtrl+O",               IDM_FILE_OPEN
+        MENUITEM "&Сохранить\tCtrl+S",              IDM_FILE_SAVE
+        MENUITEM "Сохранить &как…",                 IDM_FILE_SAVEAS
+        MENUITEM SEPARATOR
+        MENUITEM "&Импорт Modbus Poll/Slave…",      IDM_FILE_IMPORT_MB
+        MENUITEM "Импорт регистров из &CSV…",       IDM_FILE_IMPORT_CSV
+        MENUITEM "&Экспорт регистров в CSV…",       IDM_FILE_EXPORT_CSV
+        MENUITEM "Экспорт &журнала обмена…",        IDM_FILE_EXPORT_TRAFFIC
+        MENUITEM SEPARATOR
+        MENUITEM "В&ыход",                          IDM_FILE_EXIT
+    END
+    POPUP "&Правка"
+    BEGIN
+        MENUITEM "Добавить &канал…",                IDM_EDIT_ADDLINK
+        MENUITEM "Добавить &устройство…",           IDM_EDIT_ADDDEVICE
+        MENUITEM "Добавить &опрос…",                IDM_EDIT_ADDPOLL
+        MENUITEM "Добавить &запись…",               IDM_EDIT_ADDWRITE
+        MENUITEM "Добавить &блок регистров…",       IDM_EDIT_ADDBLOCK
+        MENUITEM "&Листы устройства…",              IDM_EDIT_SHEETS
+        MENUITEM SEPARATOR
+        MENUITEM "С&войства…\tEnter",               IDM_EDIT_PROPERTIES
+        MENUITEM "У&далить\tDel",                   IDM_EDIT_DELETE
+        MENUITEM SEPARATOR
+        MENUITEM "&Симуляция значений…",            IDM_EDIT_SIM
+        MENUITEM "&Инжектор отказов…",              IDM_EDIT_FAULT
+        MENUITEM "Точки МЭК 60870-5…",              IDM_EDIT_IECPOINTS
+        MENUITEM "Записи M-Bus…",                   IDM_EDIT_MBUSRECS
+        MENUITEM "Объекты BACnet…",                 IDM_EDIT_BACOBJECTS
+        MENUITEM "Точки EtherNet/IP…",              IDM_EDIT_EIPPOINTS
+        MENUITEM SEPARATOR
+        MENUITEM "Изменить значение в &таблице\tF2", IDM_EDIT_VALUE
+        MENUITEM "&Биты слова…\tF3",                IDM_EDIT_BITS
+        MENUITEM "Свойства &регистра…\tF4",         IDM_EDIT_REGPROPS
+        MENUITEM "Разложить слово на &биты в таблице\tCtrl+B", IDM_EDIT_BITROWS
+        MENUITEM "Удалить &регистры\tDel",          IDM_EDIT_DELREGS
+        MENUITEM "О&тправить: запись или команду\tF9", IDM_EDIT_SENDWRITE
+        MENUITEM "&Разовая запись в устройство…\tCtrl+W", IDM_EDIT_WRITE
+        MENUITEM "&Заполнить блок…",                IDM_EDIT_FILL
+        MENUITEM "Очистить данные устройства",      IDM_EDIT_CLEARDATA
+    END
+    POPUP "&Обмен"
+    BEGIN
+        MENUITEM "&Запустить канал\tF5",            IDM_RUN_START
+        MENUITEM "&Остановить канал\tF6",           IDM_RUN_STOP
+        MENUITEM SEPARATOR
+        MENUITEM "Запустить &все\tCtrl+F5",         IDM_RUN_STARTALL
+        MENUITEM "Остановить в&се\tCtrl+F6",        IDM_RUN_STOPALL
+        MENUITEM SEPARATOR
+        MENUITEM "&Общий опрос\tF8",                IDM_RUN_INTERROGATE
+        MENUITEM "&Поиск приборов M-Bus…",          IDM_RUN_MBUSSCAN
+        MENUITEM "Поиск приборов &BACnet…",         IDM_RUN_BACSCAN
+        MENUITEM "Поиск приборов &EtherNet/IP…",    IDM_RUN_EIPSCAN
+        MENUITEM "Поиск узлов Modbus &Plus…",       IDM_RUN_MBPSCAN
+        MENUITEM SEPARATOR
+        MENUITEM "Симуляция значений включена",     IDM_RUN_SIMULATION
+        MENUITEM "Сбросить счётчики",               IDM_RUN_RESETCOUNTERS
+    END
+    POPUP "&Вид"
+    BEGIN
+        MENUITEM "Панель «&Проект»",                IDM_VIEW_TREE
+        MENUITEM "Панель «&Данные»",                IDM_VIEW_GRID
+        MENUITEM "Панель «&Монитор обмена»",        IDM_VIEW_MONITOR
+        MENUITEM "Панель «&События»",               IDM_VIEW_EVENTS
+        MENUITEM "Панель «&Журнал»",                IDM_VIEW_LOG
+        MENUITEM "Панель «&Свойства»",              IDM_VIEW_PROPS
+        MENUITEM SEPARATOR
+        MENUITEM "&Восстановить раскладку",         IDM_VIEW_RESETLAYOUT
+        MENUITEM SEPARATOR
+        MENUITEM "&Расшифровывать кадры",           IDM_VIEW_DECODE
+        MENUITEM "&Автопрокрутка монитора",         IDM_VIEW_AUTOSCROLL
+        MENUITEM "Адреса ПЛК (с единицы)",          IDM_VIEW_PLCADDR
+        MENUITEM "Колонка «&Качество»",              IDM_VIEW_QUALITY
+        MENUITEM "Колонка «&Время»",                 IDM_VIEW_TIME
+        MENUITEM "О&чистить монитор",               IDM_VIEW_CLEARMON
+        MENUITEM SEPARATOR
+        POPUP "&Формат значения"
+        BEGIN
+            MENUITEM "Signed",                      IDM_FMT_FIRST+0
+            MENUITEM "Unsigned",                    IDM_FMT_FIRST+1
+            MENUITEM "Hex",                         IDM_FMT_FIRST+2
+            MENUITEM "Binary",                      IDM_FMT_FIRST+3
+            MENUITEM "Long (32)",                   IDM_FMT_FIRST+4
+            MENUITEM "Unsigned Long (32)",          IDM_FMT_FIRST+5
+            MENUITEM "Float (32)",                  IDM_FMT_FIRST+6
+            MENUITEM "Double (64)",                 IDM_FMT_FIRST+7
+            MENUITEM "Long Long (64)",              IDM_FMT_FIRST+8
+            MENUITEM "Unsigned Long Long (64)",     IDM_FMT_FIRST+9
+            MENUITEM "ASCII",                       IDM_FMT_FIRST+10
+        END
+        POPUP "Порядок &байт"
+        BEGIN
+            MENUITEM "ABCD (Big-endian)",           IDM_ORD_FIRST+0
+            MENUITEM "DCBA (Little-endian)",        IDM_ORD_FIRST+1
+            MENUITEM "BADC (Byte swap)",            IDM_ORD_FIRST+2
+            MENUITEM "CDAB (Word swap)",            IDM_ORD_FIRST+3
+        END
+        MENUITEM SEPARATOR
+        POPUP "&Тема"
+        BEGIN
+            MENUITEM "Как в &системе",              IDM_VIEW_THEME_SYSTEM
+            MENUITEM "&Светлая",                    IDM_VIEW_THEME_LIGHT
+            MENUITEM "&Тёмная",                     IDM_VIEW_THEME_DARK
+        END
+    END
+    POPUP "&Справка"
+    BEGIN
+        MENUITEM "&Руководство\tF1",                IDM_HELP_MANUAL
+        MENUITEM "&Быстрый старт",                  IDM_HELP_QUICKSTART
+        MENUITEM SEPARATOR
+        MENUITEM "&О программе…",                   IDM_HELP_ABOUT
+    END
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "N",        IDM_FILE_NEW,           VIRTKEY, CONTROL
+    "O",        IDM_FILE_OPEN,          VIRTKEY, CONTROL
+    "S",        IDM_FILE_SAVE,          VIRTKEY, CONTROL
+    "W",        IDM_EDIT_WRITE,         VIRTKEY, CONTROL
+    VK_F5,      IDM_RUN_START,          VIRTKEY
+    VK_F5,      IDM_RUN_STARTALL,       VIRTKEY, CONTROL
+    VK_F6,      IDM_RUN_STOP,           VIRTKEY
+    VK_F6,      IDM_RUN_STOPALL,        VIRTKEY, CONTROL
+    VK_F8,      IDM_RUN_INTERROGATE,    VIRTKEY
+    VK_DELETE,  IDM_EDIT_DELETE,        VIRTKEY
+    VK_F9,      IDM_EDIT_SENDWRITE,     VIRTKEY
+    VK_F3,      IDM_EDIT_BITS,          VIRTKEY
+    VK_F4,      IDM_EDIT_REGPROPS,      VIRTKEY
+    "B",        IDM_EDIT_BITROWS,       VIRTKEY, CONTROL
+    VK_F1,      IDM_HELP_MANUAL,        VIRTKEY
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// BACnet: параметры канала
+IDD_BACPARAM DIALOGEX 0, 0, 280, 150
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Параметры BACnet/IP"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Широковещательный адрес:", IDC_STATIC, 8, 12, 100, 8
+    EDITTEXT                            IDC_BACP_BCAST, 112,  10, 100, 12, ES_AUTOHSCROLL
+    LTEXT           "порт:",            IDC_STATIC,     216,  12,  20, 8
+    EDITTEXT                            IDC_BACP_BPORT, 238,  10,  34, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Период опроса, мс:", IDC_STATIC,     8,  32, 100, 8
+    EDITTEXT                            IDC_BACP_POLL,  112,  30,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Подписываться на изменения (SubscribeCOV)", IDC_BACP_COV, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12, 50, 200, 10
+    LTEXT           "Срок подписки, с:", IDC_STATIC,      8,  68, 100, 8
+    EDITTEXT                            IDC_BACP_LIFE,  112,  66,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Номер процесса:",  IDC_STATIC,       8,  86, 100, 8
+    EDITTEXT                            IDC_BACP_PROCESS, 112, 84,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "", IDC_BACP_NOTE, 8, 104, 264, 18
+    DEFPUSHBUTTON   "ОК",               IDOK,           158, 130,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       218, 130,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// BACnet: объекты устройства
+IDD_BACOBJS DIALOGEX 0, 0, 420, 246
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Объекты BACnet"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "", IDC_BAO_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 8, 330, 190
+    PUSHBUTTON      "Прибор…",          IDC_BAO_DEVICE, 344,   8,  68, 14
+    PUSHBUTTON      "Шаблон…",          IDC_BAO_TPL,    344,  26,  68, 14
+    PUSHBUTTON      "Добавить…",        IDC_BAO_ADD,    344,  48,  68, 14
+    PUSHBUTTON      "Изменить…",        IDC_BAO_EDIT,   344,  66,  68, 14
+    PUSHBUTTON      "Удалить",          IDC_BAO_DEL,    344,  84,  68, 14
+    PUSHBUTTON      "Вверх",            IDC_BAO_UP,     344, 106,  68, 14
+    PUSHBUTTON      "Вниз",             IDC_BAO_DOWN,   344, 124,  68, 14
+    LTEXT           "", IDC_BAO_NOTE, 8, 202, 404, 18
+    DEFPUSHBUTTON   "ОК",               IDOK,           298, 226,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       358, 226,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// BACnet: один объект
+IDD_BACOBJ DIALOGEX 0, 0, 310, 268
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Объект BACnet"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Тип объекта:",     IDC_STATIC,       8,  12,  70, 8
+    COMBOBOX                            IDC_BAJ_TYPE,    82,  10, 150, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Номер:",           IDC_STATIC,     238,  12,  26, 8
+    EDITTEXT                            IDC_BAJ_INST,   266,  10,  36, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Имя:",             IDC_STATIC,       8,  32,  70, 8
+    EDITTEXT                            IDC_BAJ_NAME,    82,  30, 220, 12, ES_AUTOHSCROLL
+    LTEXT           "Пояснение:",       IDC_STATIC,       8,  50,  70, 8
+    EDITTEXT                            IDC_BAJ_DESCR,   82,  48, 220, 12, ES_AUTOHSCROLL
+    LTEXT           "Единицы:",         IDC_STATIC,       8,  70,  70, 8
+    COMBOBOX                            IDC_BAJ_UNITS,   82,  68, 150, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Шаг COV:",         IDC_STATIC,     238,  70,  30, 8
+    EDITTEXT                            IDC_BAJ_COV,    268,  68,  34, 12, ES_AUTOHSCROLL
+    CONTROL         "Командуемый (массив приоритетов)", IDC_BAJ_CMD, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12, 88, 150, 10
+    CONTROL         "Принимать запись", IDC_BAJ_WRITE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 170, 88, 130, 10
+    CONTROL         "Вне работы (out of service)", IDC_BAJ_OOS, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12, 102, 150, 10
+    LTEXT           "Вкл / откл:",      IDC_STATIC,       8, 120,  70, 8
+    EDITTEXT                            IDC_BAJ_ACTIVE,  82, 118,  70, 12, ES_AUTOHSCROLL
+    EDITTEXT                            IDC_BAJ_INACTIVE, 158, 118, 70, 12, ES_AUTOHSCROLL
+    LTEXT           "Состояний:",       IDC_STATIC,       8, 138,  70, 8
+    EDITTEXT                            IDC_BAJ_STATES,  82, 136,  34, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Подписи (через ;):", IDC_STATIC,   122, 138,  64, 8
+    EDITTEXT                            IDC_BAJ_STATETEXT, 190, 136, 112, 12, ES_AUTOHSCROLL
+    LTEXT           "По умолчанию:",    IDC_STATIC,       8, 156,  70, 8
+    EDITTEXT                            IDC_BAJ_DEFAULT, 82, 154,  60, 12, ES_AUTOHSCROLL
+    LTEXT           "Значение:",        IDC_STATIC,     150, 156,  40, 8
+    EDITTEXT                            IDC_BAJ_VALUE,  192, 154,  60, 12, ES_AUTOHSCROLL
+
+    GROUPBOX        "Привязка к таблице Modbus", IDC_STATIC, 8, 172, 294, 72
+    CONTROL         "Брать значение из таблицы", IDC_BAJ_BIND, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 184, 150, 10
+    LTEXT           "Таблица:",         IDC_STATIC,      16, 200,  40, 8
+    COMBOBOX                            IDC_BAJ_TABLE,   60, 198, 120, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес:",           IDC_STATIC,     188, 200,  26, 8
+    EDITTEXT                            IDC_BAJ_ADDR,   216, 198,  78, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Формат:",          IDC_STATIC,      16, 216,  40, 8
+    COMBOBOX                            IDC_BAJ_FORMAT,  60, 214, 120, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок:",         IDC_STATIC,     188, 216,  30, 8
+    COMBOBOX                            IDC_BAJ_ORDER,  220, 214,  74, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Множ.:",           IDC_STATIC,      16, 232,  26, 8
+    EDITTEXT                            IDC_BAJ_SCALE,   44, 230,  50, 12, ES_AUTOHSCROLL
+    LTEXT           "Смещ.:",           IDC_STATIC,     102, 232,  26, 8
+    EDITTEXT                            IDC_BAJ_OFFSET, 130, 230,  50, 12, ES_AUTOHSCROLL
+    LTEXT           "", IDC_BAJ_HINT,   188, 232, 110, 8
+    DEFPUSHBUTTON   "ОК",               IDOK,           190, 248,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       250, 248,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// BACnet: прибор (объект Device)
+IDD_BACDEV DIALOGEX 0, 0, 300, 178
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Прибор BACnet"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Номер прибора:",   IDC_STATIC,       8,  12,  76, 8
+    EDITTEXT                            IDC_BAD_INST,    88,  10,  70, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Изготовитель:",    IDC_STATIC,       8,  32,  76, 8
+    EDITTEXT                            IDC_BAD_VENDOR,  88,  30, 120, 12, ES_AUTOHSCROLL
+    LTEXT           "код:",             IDC_STATIC,     214,  32,  18, 8
+    EDITTEXT                            IDC_BAD_VENDORID, 234, 30,  58, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Изделие:",         IDC_STATIC,       8,  52,  76, 8
+    EDITTEXT                            IDC_BAD_MODEL,   88,  50, 204, 12, ES_AUTOHSCROLL
+    LTEXT           "Пояснение:",       IDC_STATIC,       8,  72,  76, 8
+    EDITTEXT                            IDC_BAD_DESCR,   88,  70, 204, 12, ES_AUTOHSCROLL
+
+    GROUPBOX        "Где искать прибор (только для опроса)", IDC_STATIC, 8, 90, 284, 52
+    LTEXT           "Адрес:",           IDC_STATIC,      16, 106,  40, 8
+    EDITTEXT                            IDC_BAD_IP,      60, 104,  90, 12, ES_AUTOHSCROLL
+    LTEXT           "порт:",            IDC_STATIC,     156, 106,  20, 8
+    EDITTEXT                            IDC_BAD_PORT,   178, 104,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "сеть:",            IDC_STATIC,     224, 106,  20, 8
+    EDITTEXT                            IDC_BAD_NET,    246, 104,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Адрес в сети (hex):", IDC_STATIC,   16, 124,  70, 8
+    EDITTEXT                            IDC_BAD_MAC,     90, 122,  60, 12, ES_AUTOHSCROLL
+    CONTROL         "Перечитать список объектов", IDC_BAD_READOBJS, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 158, 123, 130, 10
+    LTEXT           "", IDC_BAD_NOTE, 8, 146, 284, 8
+    DEFPUSHBUTTON   "ОК",               IDOK,           178, 158,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       238, 158,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// BACnet: поиск приборов
+IDD_BACSCAN DIALOGEX 0, 0, 380, 232
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Поиск приборов BACnet"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Номера приборов: от", IDC_STATIC,    8,  12,  74, 8
+    EDITTEXT                            IDC_BAS_LOW,     86,  10,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "до",               IDC_STATIC,     152,  12,  12, 8
+    EDITTEXT                            IDC_BAS_HIGH,   168,  10,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    PUSHBUTTON      "Искать",           IDC_BAS_START,  240,   8,  60, 14
+    PUSHBUTTON      "Остановить",       IDC_BAS_STOP,   308,   8,  64, 14
+    LTEXT           "", IDC_BAS_PROGRESS, 8, 30, 364, 8
+    CONTROL         "", IDC_BAS_LIST, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 44, 364, 140
+    LTEXT           "Отмеченные приборы добавятся в проект устройствами этого канала.", IDC_BAS_NOTE, 8, 190, 364, 8
+    PUSHBUTTON      "Добавить отмеченные", IDC_BAS_ADD,   8, 206, 120, 14
+    DEFPUSHBUTTON   "Закрыть",          IDCANCEL,       318, 206,  54, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// EtherNet/IP: параметры канала
+IDD_EIPPARAM DIALOGEX 0, 0, 300, 166
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Параметры EtherNet/IP"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Период опроса, мс:", IDC_STATIC,     8,  12, 100, 8
+    EDITTEXT                            IDC_EIP_POLL,   112,  10,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Объединять запросы (Multiple_Service_Packet)", IDC_EIP_PACK, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12, 30, 220, 10
+    LTEXT           "Запросов в пачке:", IDC_STATIC,      22,  48,  90, 8
+    EDITTEXT                            IDC_EIP_MAXPACK, 112, 46,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Маршрут «плата, слот» (Unconnected_Send)", IDC_EIP_ROUTE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12, 64, 220, 10
+    LTEXT           "Искать приборы по адресу:", IDC_STATIC, 8, 84, 100, 8
+    EDITTEXT                            IDC_EIP_BCAST,  112,  82, 120, 12, ES_AUTOHSCROLL
+    CONTROL         "Отвечать на ListIdentity по UDP", IDC_EIP_UDPID, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12, 102, 180, 10
+    LTEXT           "Тайм-аут сессии, с:", IDC_STATIC,     8, 120, 100, 8
+    EDITTEXT                            IDC_EIP_INACT,  112, 118,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "", IDC_EIP_NOTE, 8, 136, 284, 8
+    DEFPUSHBUTTON   "ОК",               IDOK,           178, 146,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       238, 146,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// EtherNet/IP: точки устройства
+IDD_EIPPTS DIALOGEX 0, 0, 440, 246
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Точки EtherNet/IP"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "", IDC_EPL_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 8, 350, 190
+    PUSHBUTTON      "Прибор…",          IDC_EPL_DEVICE, 364,   8,  68, 14
+    PUSHBUTTON      "Сборки…",          IDC_EPL_ASM,    364,  26,  68, 14
+    PUSHBUTTON      "Шаблон…",          IDC_EPL_TPL,    364,  44,  68, 14
+    PUSHBUTTON      "Добавить…",        IDC_EPL_ADD,    364,  66,  68, 14
+    PUSHBUTTON      "Изменить…",        IDC_EPL_EDIT,   364,  84,  68, 14
+    PUSHBUTTON      "Удалить",          IDC_EPL_DEL,    364, 102,  68, 14
+    PUSHBUTTON      "Вверх",            IDC_EPL_UP,     364, 124,  68, 14
+    PUSHBUTTON      "Вниз",             IDC_EPL_DOWN,   364, 142,  68, 14
+    LTEXT           "", IDC_EPL_NOTE, 8, 202, 424, 18
+    DEFPUSHBUTTON   "ОК",               IDOK,           318, 226,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       378, 226,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// EtherNet/IP: одна точка
+IDD_EIPPT DIALOGEX 0, 0, 310, 230
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Точка EtherNet/IP"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Чем адресуется:",  IDC_STATIC,       8,  12,  70, 8
+    COMBOBOX                            IDC_EPT_KIND,    82,  10, 150, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Имя:",             IDC_STATIC,       8,  32,  70, 8
+    EDITTEXT                            IDC_EPT_NAME,    82,  30, 220, 12, ES_AUTOHSCROLL
+
+    GROUPBOX        "Адрес", IDC_STATIC, 8, 48, 294, 42
+    LTEXT           "Класс (hex):",     IDC_EPT_CLASSLBL, 16,  62,  54, 8
+    EDITTEXT                            IDC_EPT_CLASS,   72,  60,  40, 12, ES_AUTOHSCROLL
+    LTEXT           "Экземпляр:",       IDC_EPT_INSTLBL, 120,  62,  44, 8
+    EDITTEXT                            IDC_EPT_INST,   166,  60,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Атрибут:",         IDC_EPT_ATTRLBL, 218,  62,  34, 8
+    EDITTEXT                            IDC_EPT_ATTR,   254,  60,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Сборка:",          IDC_EPT_ASMILBL, 16,  76,  54, 8
+    COMBOBOX                            IDC_EPT_ASMI,    72,  74, 100, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Смещение, окт.:",  IDC_EPT_OFFLBL, 180,  76,  60, 8
+    EDITTEXT                            IDC_EPT_OFF,    244,  74,  50, 12, ES_AUTOHSCROLL | ES_NUMBER
+
+    LTEXT           "Тип данных:",      IDC_STATIC,       8,  98,  70, 8
+    COMBOBOX                            IDC_EPT_TYPE,    82,  96, 110, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Бит:",             IDC_STATIC,     200,  98,  18, 8
+    EDITTEXT                            IDC_EPT_BIT,    220,  96,  34, 12, ES_AUTOHSCROLL
+    LTEXT           "Значение:",        IDC_STATIC,       8, 116,  70, 8
+    EDITTEXT                            IDC_EPT_VALUE,   82, 114,  70, 12, ES_AUTOHSCROLL
+    CONTROL         "Принимать запись", IDC_EPT_WRITE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 162, 115, 140, 10
+
+    GROUPBOX        "Привязка к таблице Modbus", IDC_STATIC, 8, 132, 294, 72
+    CONTROL         "Брать значение из таблицы", IDC_EPT_BIND, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 142, 150, 10
+    LTEXT           "Таблица:",         IDC_STATIC,      16, 158,  40, 8
+    COMBOBOX                            IDC_EPT_TABLE,   60, 156, 110, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес:",           IDC_STATIC,     176, 158,  26, 8
+    EDITTEXT                            IDC_EPT_ADDR,   204, 156,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Формат:",          IDC_STATIC,      16, 174,  40, 8
+    COMBOBOX                            IDC_EPT_FORMAT,  60, 172, 110, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок:",         IDC_STATIC,     176, 174,  30, 8
+    COMBOBOX                            IDC_EPT_ORDER,  208, 172,  86, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Множитель:",       IDC_STATIC,      16, 192,  44, 8
+    EDITTEXT                            IDC_EPT_SCALE,   60, 190,  60, 12, ES_AUTOHSCROLL
+    LTEXT           "Смещение:",        IDC_STATIC,     130, 192,  44, 8
+    EDITTEXT                            IDC_EPT_OFFSET, 176, 190,  60, 12, ES_AUTOHSCROLL
+    LTEXT           "", IDC_EPT_HINT,     8, 210, 176, 8
+    DEFPUSHBUTTON   "ОК",               IDOK,           190, 208,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       250, 208,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// EtherNet/IP: прибор
+IDD_EIPDEV DIALOGEX 0, 0, 300, 184
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Прибор EtherNet/IP"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Изделие:",         IDC_STATIC,       8,  12,  76, 8
+    EDITTEXT                            IDC_EPD_PRODUCT, 88,  10, 204, 12, ES_AUTOHSCROLL
+    LTEXT           "Код изготовителя:", IDC_STATIC,      8,  32,  76, 8
+    EDITTEXT                            IDC_EPD_VENDOR,  88,  30,  58, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "тип:",             IDC_STATIC,     152,  32,  16, 8
+    EDITTEXT                            IDC_EPD_DEVTYPE, 170, 30,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "код:",             IDC_STATIC,     220,  32,  16, 8
+    EDITTEXT                            IDC_EPD_CODE,   240,  30,  52, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Версия:",          IDC_STATIC,       8,  52,  76, 8
+    EDITTEXT                            IDC_EPD_MAJOR,   88,  50,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT                            IDC_EPD_MINOR,  122,  50,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Серийный №:",      IDC_STATIC,     158,  52,  50, 8
+    EDITTEXT                            IDC_EPD_SERIAL, 210,  50,  82, 12, ES_AUTOHSCROLL
+    LTEXT           "Слово состояния (hex):", IDC_STATIC, 8,  72,  84, 8
+    EDITTEXT                            IDC_EPD_STATUS,  96,  70,  50, 12, ES_AUTOHSCROLL
+
+    GROUPBOX        "Где искать прибор (только для опроса)", IDC_STATIC, 8, 90, 284, 60
+    LTEXT           "Адрес:",           IDC_STATIC,      16, 106,  40, 8
+    EDITTEXT                            IDC_EPD_HOST,    60, 104,  90, 12, ES_AUTOHSCROLL
+    LTEXT           "порт:",            IDC_STATIC,     156, 106,  20, 8
+    EDITTEXT                            IDC_EPD_PORT,   178, 104,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Маршрут к процессору, слот:", IDC_EPD_ROUTE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 122, 118, 10
+    EDITTEXT                            IDC_EPD_SLOT,   138, 120,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Прочитать список тегов", IDC_EPD_READTAGS, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 176, 122, 112, 10
+    LTEXT           "", IDC_EPD_NOTE,   16, 136, 270, 8
+    DEFPUSHBUTTON   "ОК",               IDOK,           178, 164,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       238, 164,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// EtherNet/IP: поиск приборов
+IDD_EIPSCAN DIALOGEX 0, 0, 400, 232
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Поиск приборов EtherNet/IP"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Куда слать ListIdentity:", IDC_STATIC, 8, 12,  86, 8
+    EDITTEXT                            IDC_EPS_TARGET,  98,  10, 130, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Искать",           IDC_EPS_START,  240,   8,  60, 14
+    PUSHBUTTON      "Остановить",       IDC_EPS_STOP,   308,   8,  64, 14
+    LTEXT           "", IDC_EPS_PROGRESS, 8, 30, 384, 8
+    CONTROL         "", IDC_EPS_LIST, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 44, 384, 140
+    LTEXT           "Отмеченные приборы добавятся в проект устройствами этого канала.", IDC_EPS_NOTE, 8, 190, 384, 8
+    PUSHBUTTON      "Добавить отмеченные", IDC_EPS_ADD,   8, 206, 120, 14
+    DEFPUSHBUTTON   "Закрыть",          IDCANCEL,       338, 206,  54, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Modbus Plus: поиск узлов
+IDD_MBPSCAN DIALOGEX 0, 0, 440, 300
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Поиск узлов Modbus Plus"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Адаптер:",         IDC_STATIC,       8,  12,  40, 8
+    COMBOBOX                            IDC_MPS_ADAPTER, 50,  10,  96, 120, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "За мостом:",       IDC_STATIC,     154,  12,  42, 8
+    EDITTEXT                            IDC_MPS_VIA,    198,  10,  50, 12, ES_AUTOHSCROLL
+    LTEXT           "Узлы с",           IDC_STATIC,     256,  12,  28, 8
+    EDITTEXT                            IDC_MPS_FROM,   286,  10,  26, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "по",               IDC_STATIC,     316,  12,  10, 8
+    EDITTEXT                            IDC_MPS_TO,     328,  10,  26, 12, ES_AUTOHSCROLL | ES_NUMBER
+    PUSHBUTTON      "Искать",           IDC_MPS_START,  364,   8,  68, 14
+    LTEXT           "Функция:",         IDC_STATIC,       8,  30,  40, 8
+    COMBOBOX                            IDC_MPS_FC,      50,  28,  96, 100, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "Адрес:",           IDC_STATIC,     154,  30,  42, 8
+    EDITTEXT                            IDC_MPS_ADDR,   198,  28,  50, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Тайм-аут, мс:",    IDC_STATIC,     256,  30,  48, 8
+    EDITTEXT                            IDC_MPS_TIMEOUT, 306, 28,  48, 12, ES_AUTOHSCROLL | ES_NUMBER
+    PUSHBUTTON      "Остановить",       IDC_MPS_STOP,   364,  26,  68, 14
+    CONTROL         "Полный поиск: за каждым найденным узлом искать как за мостом", IDC_MPS_DISCOVER, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 46, 300, 10
+    LTEXT           "", IDC_MPS_PROGRESS, 8, 60, 424, 8
+    CONTROL         "", IDC_MPS_LIST, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | LVS_SINGLESEL | WS_BORDER | WS_TABSTOP, 8, 72, 424, 100
+    EDITTEXT                            IDC_MPS_LOG,      8, 176, 424, 92, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "В сеть ничего не пишется: каждому адресу уходит один запрос на чтение. Имя — из проекта, если у канала или устройства такой же маршрут.", IDC_MPS_NOTE, 8, 272, 360, 16
+    DEFPUSHBUTTON   "Закрыть",          IDCANCEL,       378, 278,  54, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// EtherNet/IP: одна сборка
+IDD_EIPASM DIALOGEX 0, 0, 260, 118
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Сборка EtherNet/IP"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Экземпляр:",       IDC_STATIC,       8,  12,  66, 8
+    EDITTEXT                            IDC_EPA_INST,    78,  10,  50, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Размер, окт.:",    IDC_STATIC,     136,  12,  52, 8
+    EDITTEXT                            IDC_EPA_SIZE,   190,  10,  50, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Название:",        IDC_STATIC,       8,  32,  66, 8
+    EDITTEXT                            IDC_EPA_NAME,    78,  30, 162, 12, ES_AUTOHSCROLL
+    CONTROL         "Принимать запись (Set_Attribute_Single)", IDC_EPA_WRITE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12, 50, 200, 10
+    LTEXT           "", IDC_EPA_NOTE,    8,  68, 244, 18
+    DEFPUSHBUTTON   "ОК",               IDOK,           138,  96,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       198,  96,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// EtherNet/IP: список сборок
+IDD_EIPASMS DIALOGEX 0, 0, 340, 200
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Сборки EtherNet/IP"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "", IDC_EAS_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 8, 252, 146
+    PUSHBUTTON      "Добавить…",        IDC_EAS_ADD,    266,   8,  66, 14
+    PUSHBUTTON      "Изменить…",        IDC_EAS_EDIT,   266,  26,  66, 14
+    PUSHBUTTON      "Удалить",          IDC_EAS_DEL,    266,  44,  66, 14
+    LTEXT           "", IDC_EAS_NOTE,    8, 158, 324, 8
+    DEFPUSHBUTTON   "ОК",               IDOK,           218, 178,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       278, 178,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Настройка канала
+IDD_LINK DIALOGEX 0, 0, 340, 370
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Настройка канала связи"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Название:",        IDC_STATIC,       8,  10,  46, 8
+    EDITTEXT                            IDC_LINK_NAME,   58,   8, 110, 12, ES_AUTOHSCROLL
+    LTEXT           "Тип:",             IDC_STATIC,     174,  10,  20, 8
+    COMBOBOX                            IDC_LINK_KIND,  196,   8, 136, 90, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+
+    LTEXT           "Роль:",            IDC_STATIC,       8,  28,  46, 8
+    COMBOBOX                            IDC_LINK_ROLE,   58,  26, 110, 90, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Протокол:",        IDC_STATIC,     174,  28,  40, 8
+    COMBOBOX                            IDC_LINK_PROTO, 216,  26,  70, 90, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    PUSHBUTTON      "Параметры…",       IDC_LINK_IECBTN, 290,  25,  42, 14
+
+    LTEXT           "Обрамление:",      IDC_LINK_MODELBL, 8,  46,  46, 8
+    COMBOBOX                            IDC_LINK_MODE,   58,  44, 110, 90, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+
+    GROUPBOX        "Последовательный порт", IDC_LINK_GRP_SERIAL, 8, 62, 324, 92
+    LTEXT           "Порт:",            IDC_STATIC,      16,  78,  40, 8
+    COMBOBOX                            IDC_LINK_PORT,   58,  76, 120, 160, CBS_DROPDOWN | WS_TABSTOP | WS_VSCROLL
+    PUSHBUTTON      "Обновить",         IDC_LINK_REFRESH, 182, 75,  46, 14
+    LTEXT           "Скорость:",        IDC_STATIC,     240,  78,  36, 8
+    COMBOBOX                            IDC_LINK_BAUD,  278,  76,  48, 160, CBS_DROPDOWN | WS_TABSTOP | WS_VSCROLL
+
+    LTEXT           "Бит данных:",     IDC_STATIC,      16,  98,  46, 8
+    COMBOBOX                            IDC_LINK_DATABITS, 66, 96, 46, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Чётность:",        IDC_STATIC,     120,  98,  36, 8
+    COMBOBOX                            IDC_LINK_PARITY, 158, 96,  62, 90, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Стоп-биты:",       IDC_STATIC,     228,  98,  40, 8
+    COMBOBOX                            IDC_LINK_STOP,  270,  96,  56, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+
+    LTEXT           "Управление:",      IDC_STATIC,      16, 118,  46, 8
+    COMBOBOX                            IDC_LINK_FLOW,   66,  116,  86, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "t3.5, мкс (0 — авто):", IDC_STATIC, 160, 118, 74, 8
+    EDITTEXT                            IDC_LINK_T35,   238,  116,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Ручное RTS (RS-485)", IDC_LINK_RTSTOGGLE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 136, 120, 10
+
+    GROUPBOX        "Сеть",             IDC_LINK_GRP_NET, 8, 158, 324, 48
+    LTEXT           "Адрес / интерфейс:", IDC_LINK_HOSTLBL, 16, 174, 66, 8
+    EDITTEXT                            IDC_LINK_HOST,   86, 172,  92, 12, ES_AUTOHSCROLL
+    LTEXT           "Порт:",            IDC_STATIC,     188, 174,  22, 8
+    EDITTEXT                            IDC_LINK_PORTNUM, 212, 172, 40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Соединений:",      IDC_STATIC,     258, 174,  44, 8
+    EDITTEXT                            IDC_LINK_MAXCLI, 302, 172,  26, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Отключить алгоритм Нейгла (TCP_NODELAY)", IDC_LINK_NODELAY, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 190, 180, 10
+
+    GROUPBOX        "Modbus Plus",      IDC_LINK_GRP_MBP, 8, 210, 324, 64
+    LTEXT           "Адаптер:",         IDC_STATIC,      16, 226,  32, 8
+    COMBOBOX                            IDC_LINK_MBP_ADAPTER, 50, 224, 86, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Маршрут:",         IDC_LINK_MBP_ROUTELBL, 142, 226, 36, 8
+    EDITTEXT                            IDC_LINK_MBP_ROUTE, 180, 224, 50, 12, ES_AUTOHSCROLL
+    LTEXT           "Путь:",            IDC_STATIC,     236, 226,  22, 8
+    COMBOBOX                            IDC_LINK_MBP_PATH, 258, 224,  66, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес устройства:", IDC_STATIC,     16, 242,  68, 8
+    EDITTEXT                            IDC_LINK_MBP_UNIT, 86, 240,  26, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Свой узел:",       IDC_LINK_MBP_NODELBL, 122, 242, 38, 8
+    EDITTEXT                            IDC_LINK_MBP_NODE, 162, 240,  26, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Сеть:",            IDC_LINK_MBP_NETLBL, 196, 242, 24, 8
+    EDITTEXT                            IDC_LINK_MBP_NET, 222, 240, 102, 12, ES_AUTOHSCROLL
+    LTEXT           "",                 IDC_LINK_MBP_NOTE, 16, 258, 308, 8
+
+    GROUPBOX        "Тайминги",         IDC_STATIC,       8, 278, 324, 60
+    LTEXT           "Тайм-аут ответа, мс:", IDC_STATIC,  16, 292,  76, 8
+    EDITTEXT                            IDC_LINK_TIMEOUT, 94, 290, 40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Пауза между запросами:", IDC_STATIC, 144, 292, 90, 8
+    EDITTEXT                            IDC_LINK_DELAY, 238, 290,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Повторов:",        IDC_STATIC,      16, 308,  36, 8
+    EDITTEXT                            IDC_LINK_RETRIES, 56, 306, 32, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Переподключение, мс:", IDC_STATIC, 100, 308,  80, 8
+    EDITTEXT                            IDC_LINK_RECONNECT, 184, 306, 44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Регистров в запросе, не больше:", IDC_LINK_MAXREGSLBL, 16, 324, 118, 8
+    EDITTEXT                            IDC_LINK_MAXREGS, 136, 322, 32, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "0 — 125, как в стандарте", IDC_STATIC, 176, 324, 150, 8
+
+    CONTROL         "Запускать автоматически при открытии проекта", IDC_LINK_AUTOSTART, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 342, 210, 10
+    DEFPUSHBUTTON   "ОК",               IDOK,           226, 350,  50, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       282, 350,  50, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_DEVICE DIALOGEX 0, 0, 300, 216
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Эмулируемое устройство"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Название:",        IDC_STATIC,       8,  10,  52, 8
+    EDITTEXT                            IDC_DEV_NAME,    64,   8, 150, 12, ES_AUTOHSCROLL
+    LTEXT           "Unit ID:",         IDC_STATIC,     222,  10,  28, 8
+    EDITTEXT                            IDC_DEV_UNIT,   252,   8,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+
+    LTEXT           "Канал:",           IDC_STATIC,       8,  28,  52, 8
+    COMBOBOX                            IDC_DEV_LINK,    64,  26, 228, 140, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+
+    CONTROL         "Устройство включено", IDC_DEV_ENABLED, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 46, 150, 10
+    CONTROL         "Отвечать на широковещательные запросы (Unit ID 0)", IDC_DEV_BROADCAST, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 58, 250, 10
+    CONTROL         "Строгая адресация: исключение 02 вне объявленных блоков", IDC_DEV_STRICT, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 70, 284, 10
+
+    GROUPBOX        "Служебные функции", IDC_STATIC,      8,  84, 284,  62
+    LTEXT           "Статус исключений (FC07), hex:", IDC_STATIC, 16, 99, 124, 8
+    EDITTEXT                            IDC_DEV_EXCSTATUS, 144, 97, 40, 12, ES_AUTOHSCROLL
+    LTEXT           "Строка Report Server ID (FC17):", IDC_STATIC, 16, 115, 124, 8
+    EDITTEXT                            IDC_DEV_SERVERID, 144, 113, 140, 12, ES_AUTOHSCROLL
+    CONTROL         "Run Indicator = ON",  IDC_DEV_RUNIND, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 130, 120, 10
+
+    GROUPBOX        "Идентификация устройства (FC43/14)", IDC_STATIC, 8, 150, 284, 44
+    LTEXT           "Изготовитель:",    IDC_STATIC,      16, 164,  50, 8
+    EDITTEXT                            IDC_DEV_VENDOR,  70, 162,  90, 12, ES_AUTOHSCROLL
+    LTEXT           "Изделие:",         IDC_STATIC,     168, 164,  34, 8
+    EDITTEXT                            IDC_DEV_PRODUCT,204, 162,  80, 12, ES_AUTOHSCROLL
+    LTEXT           "Версия:",          IDC_STATIC,      16, 180,  50, 8
+    EDITTEXT                            IDC_DEV_REV,     70, 178,  90, 12, ES_AUTOHSCROLL
+
+    DEFPUSHBUTTON   "ОК",               IDOK,           184, 198,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       240, 198,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_BLOCK DIALOGEX 0, 0, 262, 184
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Блок регистров"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Таблица:",         IDC_STATIC,       8,  12,  72, 8
+    COMBOBOX                            IDC_BLK_TABLE,   84,  10, 168, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Начальный адрес:", IDC_STATIC,       8,  32,  72, 8
+    EDITTEXT                            IDC_BLK_START,   84,  30,  52, 12, ES_AUTOHSCROLL
+    LTEXT           "Количество:",      IDC_STATIC,     144,  32,  44, 8
+    EDITTEXT                            IDC_BLK_COUNT,  192,  30,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Тип значения:",    IDC_STATIC,       8,  52,  72, 8
+    COMBOBOX                            IDC_BLK_FORMAT,  84,  50, 168, 160, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок байт:",    IDC_STATIC,       8,  72,  72, 8
+    COMBOBOX                            IDC_BLK_ORDER,   84,  70, 168, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Комментарий:",     IDC_STATIC,       8,  92,  72, 8
+    EDITTEXT                            IDC_BLK_COMMENT, 84,  90, 168, 12, ES_AUTOHSCROLL
+    LTEXT           "Заполнить:",       IDC_STATIC,       8, 112,  72, 8
+    COMBOBOX                            IDC_BLK_FILL,    84, 110, 104, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Значение:",        IDC_STATIC,     194, 112,  40, 8
+    EDITTEXT                            IDC_BLK_VALUE,  192, 126,  60, 12, ES_AUTOHSCROLL
+    LTEXT           "Количество — это количество значений: тип в два или четыре регистра займёт больше адресов.",
+                                        IDC_BLK_NOTE,     8, 144, 244, 16
+    DEFPUSHBUTTON   "ОК",               IDOK,           140, 164,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       200, 164,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Свойства регистра
+IDD_REG DIALOGEX 0, 0, 262, 122
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Регистр"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Лист:",            IDC_STATIC,       8,  12,  72, 8
+    LTEXT           "",                 IDC_REG_TABLE,   84,  12, 168, 8
+    LTEXT           "Адрес:",           IDC_STATIC,       8,  28,  72, 8
+    EDITTEXT                            IDC_REG_ADDR,    84,  26,  70, 12, ES_AUTOHSCROLL
+    LTEXT           "Тип значения:",    IDC_STATIC,       8,  46,  72, 8
+    COMBOBOX                            IDC_REG_FORMAT,  84,  44, 168, 160, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок байт:",    IDC_STATIC,       8,  64,  72, 8
+    COMBOBOX                            IDC_REG_ORDER,   84,  62, 168, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Комментарий:",     IDC_STATIC,       8,  82,  72, 8
+    EDITTEXT                            IDC_REG_COMMENT, 84,  80, 168, 12, ES_AUTOHSCROLL
+    LTEXT           "",                 IDC_REG_SPAN,     8, 100, 120, 8
+    DEFPUSHBUTTON   "ОК",               IDOK,           140, 102,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       200, 102,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Биты слова
+IDD_WORDBITS DIALOGEX 0, 0, 320, 214
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Биты слова"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Регистр:",         IDC_STATIC,       8,  10,  44, 8
+    COMBOBOX                            IDC_WB_WORD,     56,   8, 150, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "",                 IDC_WB_INFO,    212,  10, 100, 8
+    CONTROL         "0  (1)",           IDC_WB_FIRST+0,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP,  12,  30, 140, 10
+    CONTROL         "1  (2)",           IDC_WB_FIRST+1,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP,  12,  44, 140, 10
+    CONTROL         "2  (4)",           IDC_WB_FIRST+2,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP,  12,  58, 140, 10
+    CONTROL         "3  (8)",           IDC_WB_FIRST+3,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP,  12,  72, 140, 10
+    CONTROL         "4  (16)",          IDC_WB_FIRST+4,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP,  12,  86, 140, 10
+    CONTROL         "5  (32)",          IDC_WB_FIRST+5,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP,  12, 100, 140, 10
+    CONTROL         "6  (64)",          IDC_WB_FIRST+6,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP,  12, 114, 140, 10
+    CONTROL         "7  (128)",         IDC_WB_FIRST+7,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP,  12, 128, 140, 10
+    CONTROL         "8  (256)",         IDC_WB_FIRST+8,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 166,  30, 144, 10
+    CONTROL         "9  (512)",         IDC_WB_FIRST+9,  "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 166,  44, 144, 10
+    CONTROL         "10  (1024)",       IDC_WB_FIRST+10, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 166,  58, 144, 10
+    CONTROL         "11  (2048)",       IDC_WB_FIRST+11, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 166,  72, 144, 10
+    CONTROL         "12  (4096)",       IDC_WB_FIRST+12, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 166,  86, 144, 10
+    CONTROL         "13  (8192)",       IDC_WB_FIRST+13, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 166, 100, 144, 10
+    CONTROL         "14  (16384)",      IDC_WB_FIRST+14, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 166, 114, 144, 10
+    CONTROL         "15  (32768)",      IDC_WB_FIRST+15, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 166, 128, 144, 10
+    PUSHBUTTON      "Все нули",         IDC_WB_ZERO,      12, 146,  56, 14
+    PUSHBUTTON      "Все единицы",      IDC_WB_ONES,      72, 146,  56, 14
+    PUSHBUTTON      "Инверсия",         IDC_WB_INVERT,   132, 146,  56, 14
+    LTEXT           "Десятичное:",      IDC_STATIC,       12, 170,  46, 8
+    EDITTEXT                            IDC_WB_DEC,       60, 168,  50, 12, ES_AUTOHSCROLL
+    LTEXT           "Hex:",             IDC_STATIC,      118, 170,  20, 8
+    EDITTEXT                            IDC_WB_HEX,      138, 168,  44, 12, ES_AUTOHSCROLL
+    LTEXT           "Двоичное:",        IDC_STATIC,      190, 170,  38, 8
+    EDITTEXT                            IDC_WB_BIN,      230, 168,  80, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Применить",        IDC_WB_APPLY,    128, 192,  56, 14
+    DEFPUSHBUTTON   "ОК",               IDOK,            190, 192,  56, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,        252, 192,  60, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Листы устройства
+IDD_SHEETS DIALOGEX 0, 0, 236, 132
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Листы устройства"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Какие таблицы есть у этого прибора:", IDC_STATIC, 8, 8, 220, 8
+    CONTROL         "0x — катушки",     IDC_SH_COIL,     "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12,  24, 212, 10
+    CONTROL         "1x — дискретные входы", IDC_SH_DISCRETE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12,  38, 212, 10
+    CONTROL         "3x — входные регистры", IDC_SH_INPUT, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12,  52, 212, 10
+    CONTROL         "4x — регистры хранения", IDC_SH_HOLDING, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 12,  66, 212, 10
+    LTEXT           "", IDC_SH_NOTE, 8, 84, 220, 24
+    DEFPUSHBUTTON   "ОК",               IDOK,           114, 112,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       174, 112,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_POLL DIALOGEX 0, 0, 290, 194
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Определение опроса"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Название:",        IDC_STATIC,       8,  10,  48, 8
+    EDITTEXT                            IDC_POLL_NAME,   58,   8, 142, 12, ES_AUTOHSCROLL
+    LTEXT           "Unit ID:",         IDC_STATIC,     208,  10,  28, 8
+    EDITTEXT                            IDC_POLL_UNIT,  238,   8,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Канал:",           IDC_STATIC,       8,  28,  48, 8
+    COMBOBOX                            IDC_POLL_LINK,   58,  26, 224, 140, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Функция:",         IDC_STATIC,       8,  46,  48, 8
+    COMBOBOX                            IDC_POLL_FC,     58,  44, 224, 220, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес:",           IDC_STATIC,       8,  64,  48, 8
+    EDITTEXT                            IDC_POLL_ADDR,   58,  62,  54, 12, ES_AUTOHSCROLL
+    LTEXT           "Количество:",      IDC_STATIC,     120,  64,  44, 8
+    EDITTEXT                            IDC_POLL_QTY,   168,  62,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Период, мс:",      IDC_STATIC,       8,  82,  48, 8
+    EDITTEXT                            IDC_POLL_PERIOD, 58,  80,  54, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Формат:",          IDC_STATIC,       8, 100,  48, 8
+    COMBOBOX                            IDC_POLL_FORMAT, 58,  98, 112, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок байт:",    IDC_STATIC,       8, 118,  48, 8
+    COMBOBOX                            IDC_POLL_ORDER,  58, 116, 112, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Параметр 1:",      IDC_POLL_SUB1LBL, 178, 100, 46, 8
+    EDITTEXT                            IDC_POLL_SUB1,  226,  98,  56, 12, ES_AUTOHSCROLL
+    LTEXT           "Параметр 2:",      IDC_POLL_SUB2LBL, 178, 118, 46, 8
+    EDITTEXT                            IDC_POLL_SUB2,  226, 116,  56, 12, ES_AUTOHSCROLL
+    LTEXT           "Режим:",           IDC_POLL_MODELBL,  8, 136,  48, 8
+    COMBOBOX                            IDC_POLL_MODE,    58, 134, 112, 100, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL         "Опрос включён",    IDC_POLL_ENABLED, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 156, 100, 10
+    CONTROL         "Записывать изменения в журнал событий", IDC_POLL_TRACE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 170, 164, 10
+    DEFPUSHBUTTON   "ОК",               IDOK,           176, 172,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       230, 172,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_WRITEDEF DIALOGEX 0, 0, 296, 194
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Определение записи"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Название:",        IDC_STATIC,       8,  10,  50, 8
+    EDITTEXT                            IDC_WD_NAME,     60,   8, 144, 12, ES_AUTOHSCROLL
+    LTEXT           "Unit ID:",         IDC_STATIC,     212,  10,  28, 8
+    EDITTEXT                            IDC_WD_UNIT,    244,   8,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Канал:",           IDC_STATIC,       8,  28,  50, 8
+    COMBOBOX                            IDC_WD_LINK,     60,  26, 228, 140, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Функция:",         IDC_STATIC,       8,  46,  50, 8
+    COMBOBOX                            IDC_WD_FC,       60,  44, 228, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес:",           IDC_STATIC,       8,  64,  50, 8
+    EDITTEXT                            IDC_WD_ADDR,     60,  62,  54, 12, ES_AUTOHSCROLL
+    LTEXT           "Количество:",      IDC_WD_QTYLBL,  124,  64,  46, 8
+    EDITTEXT                            IDC_WD_QTY,     174,  62,  48, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Формат:",          IDC_STATIC,       8,  82,  50, 8
+    COMBOBOX                            IDC_WD_FORMAT,   60,  80, 112, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок байт:",    IDC_STATIC,       8, 100,  50, 8
+    COMBOBOX                            IDC_WD_ORDER,    60,  98, 112, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Маски AND / OR:",  IDC_WD_MASKLBL, 180,  82, 108, 8
+    EDITTEXT                            IDC_WD_AND,     180,  94,  50, 12, ES_AUTOHSCROLL
+    EDITTEXT                            IDC_WD_OR,      238,  94,  50, 12, ES_AUTOHSCROLL
+    LTEXT           "FC23 — чтение: адрес / кол-во:", IDC_WD_READLBL, 8, 118, 138, 8
+    EDITTEXT                            IDC_WD_RADDR,   152, 116,  60, 12, ES_AUTOHSCROLL
+    EDITTEXT                            IDC_WD_RQTY,    220, 116,  68, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Отправлять периодически, мс:", IDC_WD_PERIODIC, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 136, 128, 10
+    EDITTEXT                            IDC_WD_PERIOD,  140, 134,  56, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Определение включено", IDC_WD_ENABLED, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 204, 136, 88, 10
+    LTEXT           "",                 IDC_WD_HINT,      8, 154, 280, 16
+    DEFPUSHBUTTON   "ОК",               IDOK,           182, 172,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       236, 172,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_WRITE DIALOGEX 0, 0, 272, 192
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Запись в устройство"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Unit ID:",         IDC_STATIC,       8,  10,  40, 8
+    EDITTEXT                            IDC_WR_UNIT,     52,   8,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Функция:",         IDC_STATIC,     100,  10,  36, 8
+    COMBOBOX                            IDC_WR_FC,      140,   8, 124, 180, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес:",           IDC_STATIC,       8,  28,  40, 8
+    EDITTEXT                            IDC_WR_ADDR,     52,  26,  58, 12, ES_AUTOHSCROLL
+    LTEXT           "Количество:",      IDC_STATIC,     120,  28,  44, 8
+    EDITTEXT                            IDC_WR_QTY,     168,  26,  58, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Формат:",          IDC_STATIC,       8,  46,  40, 8
+    COMBOBOX                            IDC_WR_FORMAT,   52,  44, 112, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок:",         IDC_STATIC,       8,  64,  42, 8
+    COMBOBOX                            IDC_WR_ORDER,    52,  62, 112, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Маска AND:",       IDC_STATIC,     172,  46,  42, 8
+    EDITTEXT                            IDC_WR_AND,     216,  44,  48, 12, ES_AUTOHSCROLL
+    LTEXT           "Маска OR:",        IDC_STATIC,     172,  64,  42, 8
+    EDITTEXT                            IDC_WR_OR,      216,  62,  48, 12, ES_AUTOHSCROLL
+    LTEXT           "Значения (через запятую или пробел):", IDC_STATIC, 8, 84, 200, 8
+    EDITTEXT                            IDC_WR_VALUES,    8,  94, 256, 54, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "",                 IDC_WR_HINT,      8, 152, 256, 18
+    DEFPUSHBUTTON   "Записать",         IDOK,           152, 172,  54, 14
+    PUSHBUTTON      "Закрыть",          IDCANCEL,       210, 172,  54, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_SIM DIALOGEX 0, 0, 276, 232
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Симуляция значений"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Таблица:",         IDC_STATIC,       8,  12,  52, 8
+    COMBOBOX                            IDC_SIM_TABLE,   64,  10, 200, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес:",           IDC_STATIC,       8,  32,  52, 8
+    EDITTEXT                            IDC_SIM_ADDR,    64,  30,  60, 12, ES_AUTOHSCROLL
+    LTEXT           "Элементов:",       IDC_STATIC,     134,  32,  44, 8
+    EDITTEXT                            IDC_SIM_COUNT,  182,  30,  82, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Закон:",           IDC_STATIC,       8,  52,  52, 8
+    COMBOBOX                            IDC_SIM_KIND,    64,  50, 200, 180, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Формат:",          IDC_STATIC,       8,  72,  52, 8
+    COMBOBOX                            IDC_SIM_FORMAT,  64,  70, 200, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок байт:",    IDC_STATIC,       8,  92,  52, 8
+    COMBOBOX                            IDC_SIM_ORDER,   64,  90, 200, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Минимум:",         IDC_SIM_MINLBL,   8, 112,  52, 8
+    EDITTEXT                            IDC_SIM_MIN,     64, 110,  60, 12, ES_AUTOHSCROLL
+    LTEXT           "Максимум:",        IDC_SIM_MAXLBL, 134, 112,  44, 8
+    EDITTEXT                            IDC_SIM_MAX,    182, 110,  82, 12, ES_AUTOHSCROLL
+    LTEXT           "Шаг:",             IDC_SIM_STEPLBL,  8, 132,  52, 8
+    EDITTEXT                            IDC_SIM_STEP,    64, 130,  60, 12, ES_AUTOHSCROLL
+    LTEXT           "Такт, мс:",        IDC_STATIC,     134, 132,  44, 8
+    EDITTEXT                            IDC_SIM_PERIOD, 182, 130,  82, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Период волны, мс:", IDC_SIM_CYCLELBL, 8, 152,  68, 8
+    EDITTEXT                            IDC_SIM_CYCLE,   80, 150,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Копировать из:",   IDC_SIM_SRCLBL,   8, 172,  52, 8
+    COMBOBOX                            IDC_SIM_SRCTABLE, 64, 170, 120, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "адрес:",           IDC_SIM_SRCADDRLBL, 190, 172, 26, 8
+    EDITTEXT                            IDC_SIM_SRCADDR, 218, 170,  46, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "",                 IDC_SIM_NOTE,     8, 190, 256, 8
+    CONTROL         "Симуляция включена", IDC_SIM_ENABLED, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 202, 120, 10
+    PUSHBUTTON      "Удалить закон",    IDC_SIM_DELETE,   8, 214,  70, 14
+    DEFPUSHBUTTON   "ОК",               IDOK,           158, 214,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       212, 214,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_FAULT DIALOGEX 0, 0, 268, 216
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Инжектор отказов"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "Инжектор включён", IDC_FLT_ENABLED, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 8, 120, 10
+    LTEXT           "Задержка ответа, мс:", IDC_STATIC,   8,  26,  76, 8
+    EDITTEXT                            IDC_FLT_DELAY,   88,  24,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Разброс, мс:",     IDC_STATIC,     142,  26,  54, 8
+    EDITTEXT                            IDC_FLT_JITTER, 200,  24,  38, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Потеря ответов, %:", IDC_STATIC,     8,  44,  76, 8
+    EDITTEXT                            IDC_FLT_DROP,    88,  42,  44, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Порча CRC, %:",    IDC_STATIC,     142,  44,  54, 8
+    EDITTEXT                            IDC_FLT_CORRUPT,200,  42,  38, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Всегда отвечать исключением:", IDC_STATIC, 8, 62, 110, 8
+    COMBOBOX                            IDC_FLT_EXC,    122,  60, 138, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL         "Режим Listen Only (молчать до команды перезапуска обмена)", IDC_FLT_LISTEN, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 78, 252, 10
+    CONTROL         "Применять ко всем функциям", IDC_FLT_ALLFC, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 92, 160, 10
+    LTEXT           "Иначе — только к отмеченным ниже:", IDC_STATIC, 8, 106, 160, 8
+    CONTROL         "",                 IDC_FLT_FCLIST, "SysListView32", LVS_REPORT | LVS_NOCOLUMNHEADER | LVS_SINGLESEL | WS_BORDER | WS_TABSTOP, 8, 118, 252, 76
+    DEFPUSHBUTTON   "ОК",               IDOK,           150, 196,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       206, 196,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_VALUE DIALOGEX 0, 0, 196, 74
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Значение"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "",                 IDC_VAL_HINT,     8,   8, 180, 18
+    EDITTEXT                            IDC_VAL_TEXT,     8,  30, 180, 12, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "ОК",               IDOK,            82,  52,  50, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       138,  52,  50, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Свойства проекта: имя видно в дереве и в заголовке окна, поэтому
+// переименование живёт именно здесь.
+IDD_PROJECT DIALOGEX 0, 0, 268, 116
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Свойства проекта"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Название:",        IDC_STATIC,       8,  12,  44, 8
+    EDITTEXT                            IDC_PRJ_TITLE,   56,  10, 204, 12, ES_AUTOHSCROLL
+    LTEXT           "Показывается в дереве проекта и в заголовке окна.", IDC_STATIC, 56, 26, 204, 8
+
+    LTEXT           "Файл:",            IDC_STATIC,       8,  46,  44, 8
+    EDITTEXT                            IDC_PRJ_FILE,    56,  44, 204, 12, ES_AUTOHSCROLL | ES_READONLY
+
+    LTEXT           "Состав:",          IDC_STATIC,       8,  64,  44, 8
+    LTEXT           "",                 IDC_PRJ_STATS,   56,  64, 204, 18
+
+    DEFPUSHBUTTON   "ОК",               IDOK,           150,  94,  52, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       206,  94,  52, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_IEC104 DIALOGEX 0, 0, 300, 276
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Параметры МЭК 60870-5"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Общий адрес станции:", IDC_I104_CALBL, 8, 12, 84, 8
+    EDITTEXT                            IDC_I104_CA,     96,  10,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Адрес источника:", IDC_STATIC,     152,  12,  62, 8
+    EDITTEXT                            IDC_I104_ORIG,  218,  10,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+
+    GROUPBOX        "104: окна и тайм-ауты", IDC_I104_GRP104, 8, 30, 284, 64
+    LTEXT           "k:",               IDC_STATIC,      16,  46,  10, 8
+    EDITTEXT                            IDC_I104_K,      28,  44,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "w:",               IDC_STATIC,      68,  46,  10, 8
+    EDITTEXT                            IDC_I104_W,      80,  44,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "t0, с:",           IDC_STATIC,     124,  46,  22, 8
+    EDITTEXT                            IDC_I104_T0,    148,  44,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "t1, с:",           IDC_STATIC,      16,  66,  22, 8
+    EDITTEXT                            IDC_I104_T1,     40,  64,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "t2, с:",           IDC_STATIC,      80,  66,  22, 8
+    EDITTEXT                            IDC_I104_T2,    104,  64,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "t3, с:",           IDC_STATIC,     144,  66,  22, 8
+    EDITTEXT                            IDC_I104_T3,    168,  64,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+
+    GROUPBOX        "101: канал и размеры полей", IDC_I104_GRP101, 8, 98, 284, 64
+    LTEXT           "Адрес канала:",    IDC_STATIC,      16, 114,  54, 8
+    EDITTEXT                            IDC_I104_LINKADDR, 72, 112, 40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "октетов:",         IDC_STATIC,     120, 114,  30, 8
+    COMBOBOX                            IDC_I104_LINKSIZE, 152, 112, 60, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Причина:",         IDC_STATIC,      16, 134,  34, 8
+    COMBOBOX                            IDC_I104_COTSIZE, 52, 132, 52, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Общий адрес:",     IDC_STATIC,     110, 134,  48, 8
+    COMBOBOX                            IDC_I104_CASIZE, 160, 132, 52, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "IOA:",             IDC_STATIC,     218, 134,  16, 8
+    COMBOBOX                            IDC_I104_IOASIZE, 236, 132, 52, 80, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+
+    GROUPBOX        "Пункт управления (роль Master)", IDC_I104_GRPMASTER, 8, 166, 284, 66
+    LTEXT           "Общий опрос, мс:", IDC_STATIC,      16, 182,  66, 8
+    EDITTEXT                            IDC_I104_GI,     86, 180,  46, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Опрос класса 2, мс:", IDC_STATIC,  140, 182,  72, 8
+    EDITTEXT                            IDC_I104_CLASS2, 216, 180, 46, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Синхронизировать время станции", IDC_I104_TIMESYNC, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 200, 140, 10
+    EDITTEXT                            IDC_I104_TIMESYNCMS, 160, 198, 50, 12, ES_AUTOHSCROLL | ES_NUMBER
+
+    LTEXT           "",                 IDC_I104_NOTE,    8, 240, 284, 8
+    DEFPUSHBUTTON   "ОК",               IDOK,           186, 256,  50, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       242, 256,  50, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_IECPOINTS DIALOGEX 0, 0, 380, 240
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Точки МЭК 60870-5"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Общий адрес ASDU этого устройства:", IDC_STATIC, 8, 12, 132, 8
+    EDITTEXT                            IDC_IPTS_CA,    144,  10,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "", IDC_IPTS_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 30, 364, 164
+    LTEXT           "", IDC_IPTS_NOTE, 8, 198, 364, 8
+    PUSHBUTTON      "Добавить…",        IDC_IPTS_ADD,     8, 212,  56, 14
+    PUSHBUTTON      "Изменить…",        IDC_IPTS_EDIT,   68, 212,  56, 14
+    PUSHBUTTON      "Удалить",          IDC_IPTS_DEL,   128, 212,  56, 14
+    PUSHBUTTON      "Из блока…",        IDC_IPTS_FROMBLOCK, 188, 212, 56, 14
+    DEFPUSHBUTTON   "ОК",               IDOK,           262, 212,  50, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       318, 212,  54, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_IECPOINT DIALOGEX 0, 0, 300, 208
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Точка МЭК 60870-5"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Адрес объекта (IOA):", IDC_STATIC,   8,  12,  76, 8
+    EDITTEXT                            IDC_IPT_IOA,     88,  10,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Подпись:",         IDC_STATIC,     156,  12,  34, 8
+    EDITTEXT                            IDC_IPT_NAME,   194,  10,  98, 12, ES_AUTOHSCROLL
+
+    LTEXT           "Тип объекта:",     IDC_STATIC,       8,  32,  76, 8
+    COMBOBOX                            IDC_IPT_TYPE,    88,  30, 204, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+
+    LTEXT           "Группа опроса:",   IDC_STATIC,       8,  52,  76, 8
+    EDITTEXT                            IDC_IPT_GROUP,   88,  50,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Отдавать изменения спорадически", IDC_IPT_SPONT, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 130, 51, 160, 10
+    CONTROL         "Принимать команды на этот адрес", IDC_IPT_CMD, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 130, 65, 160, 10
+
+    GROUPBOX        "Привязка к таблице Modbus", IDC_STATIC, 8, 82, 284, 82
+    CONTROL         "Брать значение из таблицы", IDC_IPT_BIND, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 96, 160, 10
+    LTEXT           "Таблица:",         IDC_STATIC,      16, 114,  40, 8
+    COMBOBOX                            IDC_IPT_TABLE,   60, 112, 120, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес:",           IDC_STATIC,     188, 114,  26, 8
+    EDITTEXT                            IDC_IPT_ADDR,   216, 112,  68, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Формат:",          IDC_STATIC,      16, 132,  40, 8
+    COMBOBOX                            IDC_IPT_FORMAT,  60, 130, 120, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок:",         IDC_STATIC,     188, 132,  30, 8
+    COMBOBOX                            IDC_IPT_ORDER,  220, 130,  64, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Множитель:",       IDC_STATIC,      16, 150,  42, 8
+    EDITTEXT                            IDC_IPT_SCALE,   60, 148,  50, 12, ES_AUTOHSCROLL
+    LTEXT           "Смещение:",        IDC_STATIC,     122, 150,  40, 8
+    EDITTEXT                            IDC_IPT_OFFSET, 164, 148,  50, 12, ES_AUTOHSCROLL
+
+    LTEXT           "",                 IDC_IPT_NOTE,     8, 170, 284, 16
+    DEFPUSHBUTTON   "ОК",               IDOK,           186, 190,  50, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       242, 190,  50, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_MBUSRECS DIALOGEX 0, 0, 420, 250
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Записи M-Bus"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Прибор на шине (первичный адрес — Unit ID устройства)", IDC_STATIC, 8, 4, 404, 50
+    LTEXT           "Заводской №:",     IDC_STATIC,      16,  18,  56, 8
+    EDITTEXT                            IDC_MBR_ID,      76,  16,  56, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Изготовитель:",    IDC_STATIC,     140,  18,  54, 8
+    EDITTEXT                            IDC_MBR_MAN,    196,  16,  30, 12, ES_AUTOHSCROLL | ES_UPPERCASE
+    LTEXT           "Версия:",          IDC_STATIC,     236,  18,  28, 8
+    EDITTEXT                            IDC_MBR_VER,    266,  16,  28, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Состояние (hex):", IDC_STATIC,     302,  18,  62, 8
+    EDITTEXT                            IDC_MBR_STATUS, 366,  16,  38, 12, ES_AUTOHSCROLL
+    LTEXT           "Среда:",           IDC_STATIC,      16,  36,  56, 8
+    COMBOBOX                            IDC_MBR_MEDIUM,  76,  34, 150, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL         "Мастер: обращаться по вторичному адресу", IDC_MBR_SECONDARY, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 236, 35, 172, 10
+    CONTROL         "", IDC_MBR_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 60, 404, 150
+    LTEXT           "", IDC_MBR_NOTE, 8, 214, 404, 8
+    PUSHBUTTON      "Добавить…",        IDC_MBR_ADD,       8, 228,  56, 14
+    PUSHBUTTON      "Изменить…",        IDC_MBR_EDIT,     68, 228,  56, 14
+    PUSHBUTTON      "Удалить",          IDC_MBR_DEL,     128, 228,  56, 14
+    PUSHBUTTON      "Шаблон…",          IDC_MBR_TEMPLATE, 188, 228, 56, 14
+    PUSHBUTTON      "Выше",             IDC_MBR_UP,      248, 228,  28, 14
+    PUSHBUTTON      "Ниже",             IDC_MBR_DOWN,    280, 228,  28, 14
+    DEFPUSHBUTTON   "ОК",               IDOK,            314, 228,  48, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,        366, 228,  46, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_MBUSREC DIALOGEX 0, 0, 300, 244
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Запись M-Bus"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Подпись:",         IDC_STATIC,       8,  12,  60, 8
+    EDITTEXT                            IDC_MBRC_NAME,   72,  10, 220, 12, ES_AUTOHSCROLL
+    LTEXT           "Величина:",        IDC_STATIC,       8,  30,  60, 8
+    COMBOBOX                            IDC_MBRC_VIF,    72,  28, 220, 220, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Кодировка:",       IDC_STATIC,       8,  48,  60, 8
+    COMBOBOX                            IDC_MBRC_DC,     72,  46, 100, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Функция:",         IDC_STATIC,     180,  48,  34, 8
+    COMBOBOX                            IDC_MBRC_FN,    216,  46,  76, 100, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Архив №:",         IDC_STATIC,       8,  66,  60, 8
+    EDITTEXT                            IDC_MBRC_STORAGE, 72, 64,  40, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Тариф:",           IDC_STATIC,     120,  66,  28, 8
+    EDITTEXT                            IDC_MBRC_TARIFF, 150, 64,  30, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Подъединица:",     IDC_STATIC,     188,  66,  54, 8
+    EDITTEXT                            IDC_MBRC_SUBUNIT, 246, 64, 46, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Значение:",        IDC_STATIC,       8,  84,  60, 8
+    EDITTEXT                            IDC_MBRC_VALUE,  72,  82, 110, 12, ES_AUTOHSCROLL
+    LTEXT           "",                 IDC_MBRC_UNIT,  188,  84, 104, 8
+    CONTROL         "Мастер может менять командой SND_UD", IDC_MBRC_WRITE, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 72, 98, 220, 10
+
+    GROUPBOX        "Привязка к таблице Modbus", IDC_STATIC, 8, 114, 284, 82
+    CONTROL         "Брать значение из таблицы", IDC_MBRC_BIND, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 16, 128, 160, 10
+    LTEXT           "Таблица:",         IDC_STATIC,      16, 146,  40, 8
+    COMBOBOX                            IDC_MBRC_TABLE,  60, 144, 120, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Адрес:",           IDC_STATIC,     188, 146,  26, 8
+    EDITTEXT                            IDC_MBRC_ADDR,  216, 144,  68, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Формат:",          IDC_STATIC,      16, 164,  40, 8
+    COMBOBOX                            IDC_MBRC_FORMAT, 60, 162, 120, 200, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Порядок:",         IDC_STATIC,     188, 164,  30, 8
+    COMBOBOX                            IDC_MBRC_ORDER, 220, 162,  64, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Множитель:",       IDC_STATIC,      16, 182,  42, 8
+    EDITTEXT                            IDC_MBRC_SCALE,  60, 180,  50, 12, ES_AUTOHSCROLL
+    LTEXT           "Смещение:",        IDC_STATIC,     122, 182,  40, 8
+    EDITTEXT                            IDC_MBRC_OFFSET, 164, 180, 50, 12, ES_AUTOHSCROLL
+
+    LTEXT           "",                 IDC_MBRC_NOTE,    8, 202, 284, 16
+    DEFPUSHBUTTON   "ОК",               IDOK,           186, 224,  50, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       242, 224,  50, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_MBUSPARAM DIALOGEX 0, 0, 250, 96
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Параметры M-Bus"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Пауза между обходами приборов, мс:", IDC_STATIC, 8, 12, 140, 8
+    EDITTEXT                            IDC_MBP_POLL,   152,  10,  60, 12, ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Сбрасывать прибор (SND_NKE) перед первым опросом", IDC_MBP_INIT, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 8, 30, 234, 10
+    LTEXT           "",                 IDC_MBP_NOTE,     8,  46, 234, 24
+    DEFPUSHBUTTON   "ОК",               IDOK,           136,  76,  50, 14
+    PUSHBUTTON      "Отмена",           IDCANCEL,       192,  76,  50, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_MBUSSCAN DIALOGEX 0, 0, 320, 222
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Поиск приборов M-Bus"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    CONTROL         "По вторичным адресам — перебор номеров с подстановкой", IDC_MBS_SEC, "Button", BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP, 8, 8, 300, 10
+    CONTROL         "По первичным адресам 0…250", IDC_MBS_PRI, "Button", BS_AUTORADIOBUTTON, 8, 21, 300, 10
+    PUSHBUTTON      "Начать",           IDC_MBS_START,     8, 38,  60, 14
+    PUSHBUTTON      "Прервать",         IDC_MBS_STOP,     72, 38,  60, 14
+    LTEXT           "",                 IDC_MBS_PROGRESS, 140, 41, 172, 8
+    CONTROL         "", IDC_MBS_LIST, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 58, 304, 118
+    LTEXT           "",                 IDC_MBS_NOTE,      8, 180, 304, 16
+    PUSHBUTTON      "Добавить отмеченные", IDC_MBS_ADD,    8, 200,  96, 14
+    PUSHBUTTON      "Закрыть",          IDCANCEL,        258, 200,  54, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_CMD DIALOGEX 0, 0, 300, 142
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Команда"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "",                 IDC_CMD_TARGET,   8,   8, 284, 18
+    LTEXT           "Команда:",         IDC_STATIC,       8,  32,  48, 8
+    COMBOBOX                            IDC_CMD_KIND,    60,  30, 232, 150, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT           "Значение:",        IDC_STATIC,       8,  50,  48, 8
+    EDITTEXT                            IDC_CMD_VALUE,   60,  48,  90, 12, ES_AUTOHSCROLL
+    LTEXT           "",                 IDC_CMD_HINT,   156,  50, 136, 8
+    CONTROL         "Выбор перед исполнением (Select / Execute)", IDC_CMD_SBO, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 60, 66, 232, 10
+    LTEXT           "Приоритет:",       IDC_CMD_PRIORITYLBL, 156, 50, 40, 8
+    EDITTEXT                            IDC_CMD_PRIORITY, 198, 48, 34, 12, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Итог:",            IDC_STATIC,       8,  86,  48, 8
+    LTEXT           "—",                IDC_CMD_STATUS,  60,  86, 232, 26
+    DEFPUSHBUTTON   "Отправить",        IDC_CMD_SEND,   186, 120,  50, 14
+    PUSHBUTTON      "Закрыть",          IDCANCEL,       242, 120,  50, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+IDD_ABOUT DIALOGEX 0, 0, 276, 150
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "О программе"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    ICON            IDI_APP,            IDC_STATIC,      12,  12,  20, 20
+    LTEXT           "MBVSim — симулятор устройств Modbus", IDC_STATIC, 44, 12, 220, 10
+    LTEXT           "Версия 3.3.0",     IDC_STATIC,      44,  26, 220, 8
+    LTEXT           "Автор: SubUwU",    IDC_STATIC,      44,  38, 220, 8
+
+    LTEXT           "Режимы: Modbus RTU, ASCII и TCP; роли master и slave.", IDC_STATIC, 12, 60, 252, 8
+    LTEXT           "Функции 01–08, 11, 12, 15–17, 20–24 и 43/14.", IDC_STATIC, 12, 72, 252, 8
+    LTEXT           "RTU работает с COM-портом, TCP — через сетевой адаптер.", IDC_STATIC, 12, 84, 252, 8
+    LTEXT           "Несколько устройств и каналов одновременно.", IDC_STATIC, 12, 96, 252, 8
+    LTEXT           "Руководство — клавиша F1.", IDC_STATIC, 12, 112, 252, 8
+    DEFPUSHBUTTON   "Закрыть",          IDOK,           202, 126,  60, 14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+// Сведения о файле: их показывает проводник в свойствах exe.
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    3,3,0,0
+ PRODUCTVERSION 3,3,0,0
+ FILEFLAGSMASK  0x3fL
+ FILEFLAGS      0x0L
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_APP
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041904b0"
+        BEGIN
+            VALUE "CompanyName",      "SubUwU"
+            VALUE "FileDescription",  "MBVSim — симулятор устройств Modbus"
+            VALUE "FileVersion",      "3.3.0"
+            VALUE "InternalName",     "MBVSim"
+            VALUE "LegalCopyright",   "SubUwU"
+            VALUE "OriginalFilename", "MBVSim.exe"
+            VALUE "ProductName",      "MBVSim"
+            VALUE "ProductVersion",   "3.3.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x419, 1200
+    END
+END
