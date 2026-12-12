@@ -99,6 +99,12 @@ C++20. В Windows запустите `build.bat`, в Linux (кросс-сбор�
 `build-mingw.sh`; есть и `CMakeLists.txt`. Результат — один статический
 `MBVSim.exe`.
 
+## Авторы
+
+* **SubUwU** ([Kola2023](https://github.com/Kola2023)) — идея, постановка задач,
+  проверка на реальном оборудовании.
+* **Claude** (Anthropic) — проектирование, код, тесты и документация.
+
 ## Лицензия
 
 Copyright (C) 2026 SubUwU
